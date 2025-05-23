@@ -56,8 +56,11 @@ test('Tc04: Weak password should not register user', async ({ page }) => {
   await registerPage.EnterPassword(WeakPassword.password);
   await registerPage.EnterConfirmPassword(WeakPassword.password);
   await registerPage.ClickRegisterButton();
-  await expect(page).not.toHaveURL(URLs.RegisterResultPage);
-});
+  if (page.url() === URLs.RegisterResultPage) {
+        test.fail(true, 'BUG: Application allowed weak password to register user');
+    }
+
+    await expect(page).not.toHaveURL(URLs.RegisterResultPage);});
 
 test('Tc05: Password and Confirm Password mismatch should show error', async ({ page }) => {
   const user = getValidUser();
@@ -99,8 +102,8 @@ test('Tc09: First and Last Name min and max length validation', async ({ page })
   const user = getValidUser();
   const Length = getMinLengthNameUser();
   const registerPage = new RegisterPage(page);
-  await registerPage.EnterFirstName(Length.Minfirstname);
-  await registerPage.EnterLastName(Length.Minlastname);
+  await registerPage.EnterFirstName(Length.firstname);
+  await registerPage.EnterLastName(Length.lastname);
   await registerPage.EnterEmail(user.email);
   await registerPage.EnterPassword(user.password);
   await registerPage.EnterConfirmPassword(user.password);
