@@ -1,4 +1,4 @@
-const { Registration } = require("../Pages/Registration");
+const { Registration } = require("../../Pages/Assignment#09/RegisterPage_salma");
 
 module.exports = {  
     Url:{

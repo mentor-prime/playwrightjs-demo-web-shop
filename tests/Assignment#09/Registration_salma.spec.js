@@ -1,7 +1,7 @@
 const {test, expect} = require('@playwright/test'); 
-const {Registration} = require('../Pages/Registration');
-const {ValidData, InvalidData, Url, InvalidFirstName,InvalidLastName,InvalidAlphanumeric,WeekPassword,EmptyData,IncompleteData,LengthField} = require('../testdata/Registrationdata.js'); 
-const Registrationdata = require('../testdata/Registrationdata.js');
+const {Registration} = require('../../Pages/Assignment#09/RegisterPage_salma.js');
+const {ValidData, InvalidData, Url, InvalidFirstName,InvalidLastName,InvalidAlphanumeric,WeekPassword,EmptyData,IncompleteData,LengthField} = require('../../testdata/Assignment#09/Registrationdata_salma.js'); 
+const Registrationdata = require('../../testdata/Assignment#09/Registrationdata_salma.js');
 
 
 let register;
