@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
-const {RegisterPage} = require('../Pages/RegisterPage')
+const {RegisterPage} = require('../../Pages/Assignment09/RegisterPage_manal')
+
 
 let register;
 let x = Math.floor(Math.random()*(1000-0))+0;
