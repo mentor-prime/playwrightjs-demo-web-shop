@@ -1,4 +1,4 @@
-export class RegisterPage {
+export class RegisterPage_muneeb {
   constructor(page) {
     this.page = page;
     this.genderMale = page.locator('#gender-male');
