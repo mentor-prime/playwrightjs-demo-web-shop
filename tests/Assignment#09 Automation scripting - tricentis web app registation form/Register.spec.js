@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
-import { RegisterPage } from '../pages/RegisterPage.js';
-import { Passworderror, EmailError, SummaryError, ValidData, URL, RegisteredData, Emptymadatoryfields, StrongPassword, length, SQLinjection, XSSvul} from '../test-data/registerdata.js';
+import { RegisterPage } from '../../pages/Assignment#09 Automation scripting - tricentis web app registation form/RegisterPage.js';
+import { Passworderror, EmailError, SummaryError, ValidData, URL, RegisteredData, Emptymadatoryfields, StrongPassword, length, SQLinjection, XSSvul} from '../../test-data/Assignment#09 Automation scripting - tricentis web app registation form/registerdata.js';
 
 let registerPage;
 
