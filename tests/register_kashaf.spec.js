@@ -21,7 +21,7 @@ test.describe('User Registration Tests', () => {
 
     await page.goto('https://demowebshop.tricentis.com/register');
 
-    await expect(page).toHaveURL(/register/);
+    await expect(page).toHaveURL('/register/');
 
     await page.title('text=Register');
 
