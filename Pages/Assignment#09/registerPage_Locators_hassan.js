@@ -1,7 +1,10 @@
 // registerPage.js - Page Object Model file
 
-exports.RegisterPage = class RegisterPage {
+import { BasePage } from "../BasePage";
+
+export class RegisterPage extends BasePage {
     constructor(page) {
+      super(page);
       this.page = page;
   
       // LOCATORS
@@ -22,7 +25,7 @@ exports.RegisterPage = class RegisterPage {
       this.firstNameError = page.locator("span[for='FirstName']");
       this.lastNameError = page.locator("span[for='LastName']");
       this.emailError = page.locator("span[for='Email']");
-      this.footer = page.locator(".footer");
+      //this.footer = page.locator(".footer");
       
 
     }

@@ -127,11 +127,12 @@ test.describe('DemoWebShop Registration Tests', () => {
   
   test('Footer section is visible and contains expected links ', async () => {
     
-    await expect(registerPage.footer).toBeVisible();
-    await expect(registerPage.footer).toContainText('Information');
-    await expect(registerPage.footer).toContainText('Customer service');
-    await expect(registerPage.footer).toContainText('My account');
-    await expect(registerPage.footer).toContainText('Follow us');
+    //await expect(registerPage.footer).toBeVisible();
+    //await expect(registerPage.footer).toContainText('Information');
+    //await expect(registerPage.footer).toContainText('Customer service');
+    //await expect(registerPage.footer).toContainText('My account');
+    //await expect(registerPage.footer).toContainText('Follow us');
+    await registerPage.verifyFooter();
 
   });
   });
