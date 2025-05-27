@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 const { RegisterPage } = require('../../Page/Ass09/RegisterPage_Saniya.js');
-import { getValidUser, getWeakPasswordUser, getMinLengthNameUser, getInvalidCharNameUser, URLs } from '../../URLs/Ass09/UserData_Saniya.js'; 
+import { getValidUser, getWeakPasswordUser, getMinLengthNameUser, getInvalidCharNameUser, URLs } from '../../URLs/Ass09/Reg_UserData_Saniya.js'; 
 
 test.beforeEach(async ({ page }) => {
   const registerPage = new RegisterPage(page);
