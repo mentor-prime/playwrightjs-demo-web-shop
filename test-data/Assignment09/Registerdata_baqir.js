@@ -3,7 +3,7 @@ module.exports = {
         url: 'https://demowebshop.tricentis.com',
         registerurl: 'https://demowebshop.tricentis.com/register',
         urlafterreg: 'https://demowebshop.tricentis.com/registerresult/1',
-
+        Loginurl: 'https://demowebshop.tricentis.com/login',
     },
     ValidData: {
         Gender: "male",
@@ -17,7 +17,7 @@ module.exports = {
         Gender: "male",
         firstname: "John",
         lastname: "Doe",
-        email: "sh@gma.com",
+        email: "baqirshah@gmail.com",
         password: "asd123",
         confirmpassword: "asd123"
     },
