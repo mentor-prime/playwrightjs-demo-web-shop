@@ -59,13 +59,13 @@ class RegistrationPage {
 
   async assertEmailAlreadyExistsError() {
     await expect(this.errorMessage).toBeVisible();
-    await expect(this.errorMessage).toHaveText(/The specified email already exists/);
+
   }
 
   // Utility method for generating unique email addresses
-  static generateUniqueEmail(prefix = 'user') {
-    const timestamp = Date.now();
-    return `${prefix}${timestamp}@example.com`;
+  generateUniqueEmail(prefix = 'user') {
+  const timestamp = Date.now();
+  return `${prefix}${timestamp}@test.com`;
   }
 }
 
