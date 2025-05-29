@@ -27,3 +27,14 @@ test('TC_002:  Verify that login fails with an incorrect email', async () => {
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
+
+test('TC_003:  Verify that login fails with an incorrect password', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.invalidPassword);
+    await login.clickLoginButton();
+    await login.verifyInvalidLoginErrorMessageShouldDisplay();
+
+
+
+})
+
