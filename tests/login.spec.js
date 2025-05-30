@@ -33,8 +33,14 @@ test('TC_003:  Verify that login fails with an incorrect password', async () => 
     await login.enterPassword(Users.invalidPassword);
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
+});
+
+test('TC_004: Verify that login fails if the email field is left empty', async () => {
+    await login.enterUsername("");
+    await login.enterPassword(Users.invalidPassword);
+    await login.clickLoginButton();
+    await login.verifyInvalidLoginErrorMessageShouldDisplay();
+});
 
 
-
-})
 
