@@ -1,4 +1,5 @@
 const { expect } = require('@playwright/test');
+const { EmptyUsers } = require('../test-data/Users');
 
 class LoginPage {
     constructor(page) {
@@ -60,6 +61,12 @@ class LoginPage {
 
     async verifyForgetLinkPassword(){
         await expect(this.page).toHaveURL('https://demowebshop.tricentis.com/passwordrecovery');
+    }
+    async EmptyName() {
+        await this.usernameField.fill(EmptyUsers.username);
+    }
+    async EmptyPassword(){
+        await this.passwordField.fill(EmptyUsers.password);
     }
 }
 
