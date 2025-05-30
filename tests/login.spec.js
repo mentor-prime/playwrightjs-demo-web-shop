@@ -28,4 +28,16 @@ test('TC_002:  Verify that login fails with an incorrect email', async () => {
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
 
-
+test('TC_LOGIN_007: Verify that a user can log out and then log in again successfully', async () => {
+    
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.verifyUserInfoVisible();
+    await login.clickLogoutButton()
+    await dashboard.navigateToLoginPage();
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.verifyUserInfoVisible();
+});
