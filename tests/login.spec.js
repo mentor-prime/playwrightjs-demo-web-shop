@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { log } from 'console';
+import { verify } from 'crypto';
 const { LoginPage } = require('../pages/LoginPage');
 const { DashboardPage } = require('../pages/DashboardPage');
 const { Users } = require('../test-data/Users');
@@ -27,3 +29,11 @@ test('TC_002:  Verify that login fails with an incorrect email', async () => {
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
+test("TC_005: Verify that login fails if the password field is left empty.",async()=>{
+await login.enterUsername(Users.username);
+await login.enterPassword(Users.password="");
+await login.clickLoginButton();
+
+await login.verifyInvalidLoginErrorMessageShouldDisplay()
+
+})
