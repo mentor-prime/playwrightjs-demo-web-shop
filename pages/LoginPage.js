@@ -12,6 +12,10 @@ class LoginPage {
         this.invalidLoginError = page.locator('.message-error');
         this.checkboxRememberMe = page.locator('#RememberMe');
         this.link_register = page.locator("[href='/register']");
+        this.forget_password = page.locator("a[href='/passwordrecovery']");
+        this.forget_password_email= page.locator("#Email");
+        this.recover_Button = page.locator("input[value='Recover']");
+        this.recovery_Error = page.locator(".result");
     }
 
     async enterUsername(username) {
@@ -39,6 +43,11 @@ class LoginPage {
             .toHaveText(/Login was unsuccessful. Please correct the errors and try again/i);
     }
 
+    async verifyRecoveryErrorMessageShouldDisplay() {
+        await expect(this.recovery_Error.first())
+            .toHaveText(/Email not found./i);
+    }
+
     async clickRemeberMeCheckbox() {
         await this.checkboxRememberMe.click();
     }
@@ -49,6 +58,15 @@ class LoginPage {
 
     async verifyRememberMeCheckboxIsTrue() {
         await expect(this.checkboxRememberMe).toBeChecked();
+    }
+    async clickForgetPassword(){
+        await this.forget_password.click();
+    }
+    async enter_forget_Password_Email(email) {
+        await this.forget_password_email.fill(email);
+    }
+    async clickRecover() {
+        await this.recover_Button.click();
     }
 }
 
