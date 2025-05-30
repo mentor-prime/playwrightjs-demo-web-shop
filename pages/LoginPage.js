@@ -16,6 +16,7 @@ class LoginPage {
         this.forget_password_email= page.locator("#Email");
         this.recover_Button = page.locator("input[value='Recover']");
         this.recovery_Error = page.locator(".result");
+        this.recovery_sent = page.locator(".result");
     }
 
     async enterUsername(username) {
@@ -46,6 +47,11 @@ class LoginPage {
     async verifyRecoveryErrorMessageShouldDisplay() {
         await expect(this.recovery_Error.first())
             .toHaveText(/Email not found./i);
+    }
+
+    async verifyRecoverySentMessageSuccesfully() {
+        await expect(this.recovery_sent.first())
+            .toHaveText(/Email with instructions has been sent to you./i);
     }
 
     async clickRemeberMeCheckbox() {
