@@ -17,5 +17,16 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'] },
+    },
+    {
+      name: 'Microsoft Edge',
+      use: { 
+        channel: 'msedge', // Use the Microsoft Edge browser
+        ...devices['Desktop Edge'] 
+      },
+    }
   ],
 });

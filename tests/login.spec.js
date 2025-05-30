@@ -27,3 +27,10 @@ test('TC_002:  Verify that login fails with an incorrect email', async () => {
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
+
+test('TC_LOGIN_011: verify Case Sensitivity', async () => {
+    await login.enterUsername(Users.username.toUpperCase());
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.verifyUserInfoVisible();
+});

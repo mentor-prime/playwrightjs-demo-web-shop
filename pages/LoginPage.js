@@ -50,6 +50,7 @@ class LoginPage {
     async verifyRememberMeCheckboxIsTrue() {
         await expect(this.checkboxRememberMe).toBeChecked();
     }
+
 }
 
 module.exports = { LoginPage };
