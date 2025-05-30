@@ -35,8 +35,14 @@ test ('TC_013: Valid Forgot password - unregistered email', async ()=>{
     await login.clickRecover();
     await login.verifyRecoveryErrorMessageShouldDisplay();
 
-    // await page.waitForSelector('.result');
-    // const result = await page.textContent('.result');
-    // console.log("Message:", result);
     
+});
+test ('TC_014: Forgot password - valid email', async ()=>{
+
+    await login.clickForgetPassword();
+    await login.enterUsername("Mahhas@gmail.com");
+    await login.clickRecover();
+    await login.verifyRecoverySentMessageSuccesfully();
+
 })
+
