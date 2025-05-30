@@ -27,3 +27,16 @@ test('TC_002:  Verify that login fails with an incorrect email', async () => {
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
+
+test ('TC_013: Valid Forgot password - unregistered email', async ()=>{
+
+    await login.clickForgetPassword();
+    await login.enter_forget_Password_Email("usm@1233.com");
+    await login.clickRecover();
+    await login.verifyRecoveryErrorMessageShouldDisplay();
+
+    // await page.waitForSelector('.result');
+    // const result = await page.textContent('.result');
+    // console.log("Message:", result);
+    
+})
