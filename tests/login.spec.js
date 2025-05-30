@@ -12,7 +12,8 @@ test.beforeEach(async ({ page }) => {
     await dashboard.accessApplication();
     await dashboard.verifyHomePageTitle();
     await dashboard.navigateToLoginPage();
-});
+ });
+
 
 test('TC_001: Verify that user information is correctly shown', async () => {
     await login.enterUsername(Users.username);
@@ -27,3 +28,15 @@ test('TC_002:  Verify that login fails with an incorrect email', async () => {
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
+test('TC_LOGIN_015:  Forgot password -Invalid email forrmat', async () => {
+    // login = new LoginPage(page);
+    // await page.goto('https://demowebshop.tricentis.com/login');
+    await login.clickForgotpassword();
+    await login.enterUsername("abc1234gmail.com");
+    await login.clickRecoveryButton();
+    await login.verifyInvalidEmailErrorMessageShouldDisplay();
+
+
+});
+
+
