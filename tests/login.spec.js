@@ -41,3 +41,11 @@ test('TC_LOGIN_007: Verify that a user can log out and then log in again success
     await login.clickLoginButton();
     await dashboard.verifyUserInfoVisible();
 });
+
+test('TC_LOGIN_008: Verify that login fails if both email and password are incorrect', async () => {
+    
+    await login.enterUsername(Users.invalidUser);
+    await login.enterPassword(Users.invalidPassword);
+    await login.clickLoginButton();
+    await login.verifyInvalidLoginErrorMessageShouldDisplay();
+});
