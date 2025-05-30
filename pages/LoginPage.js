@@ -12,6 +12,7 @@ class LoginPage {
         this.invalidLoginError = page.locator('.message-error');
         this.checkboxRememberMe = page.locator('#RememberMe');
         this.link_register = page.locator("[href='/register']");
+        this.link_forgotPassword = page.locator('a[href="/passwordrecovery"]');
     }
 
     async enterUsername(username) {
@@ -49,6 +50,16 @@ class LoginPage {
 
     async verifyRememberMeCheckboxIsTrue() {
         await expect(this.checkboxRememberMe).toBeChecked();
+    }
+    async navigatetorecoverypage(){
+        await this.page.goto('https://demowebshop.tricentis.com/passwordrecovery');
+    }
+    async clickForgotPasswordLink() {
+        await this.link_forgotPassword.click();
+    }
+
+    async verifyForgetLinkPassword(){
+        await expect(this.page).toHaveURL('https://demowebshop.tricentis.com/passwordrecovery');
     }
 }
 
