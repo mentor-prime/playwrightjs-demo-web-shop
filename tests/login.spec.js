@@ -1,6 +1,4 @@
 import { test, expect } from '@playwright/test';
-import { log } from 'console';
-import { verify } from 'crypto';
 const { LoginPage } = require('../pages/LoginPage');
 const { DashboardPage } = require('../pages/DashboardPage');
 const { Users } = require('../test-data/Users');
@@ -58,7 +56,7 @@ if(verifyrememberedusername==="" && verifyRememberedPassword==="")
 console.log("passing it be design : remember me username and password failed")
 }
 else{
-  expect (verifyrememberedusername).toBe(Users.password)
+  expect (verifyrememberedusername).toBe(Users.username)
 expect (verifyRememberedPassword).toBe(Users.password)
 }
 })
