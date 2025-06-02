@@ -34,7 +34,7 @@ test('TC_LOGIN_011: verify Case Sensitivity', async () => {
     await login.clickLoginButton();
     await dashboard.verifyUserInfoVisible();
 });
-test.only('TC_LOGIN_012: Cross-Browser Login', async ({ browserName }) => {
+test('TC_LOGIN_012: Cross-Browser Login', async ({ browserName }) => {
     console.log(`Running test on browser: ${browserName}`);
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
