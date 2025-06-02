@@ -27,7 +27,7 @@ test('TC_002:  Verify that login fails with an incorrect email', async () => {
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
-test.only('TC_009: verify forget password link', async () => {
+test('TC_009: verify forget password link', async () => {
     await login.clickForgotPasswordLink();
     await login.navigatetorecoverypage();
     await login.verifyForgetLinkPassword();
