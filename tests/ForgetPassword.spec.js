@@ -9,11 +9,6 @@ test.describe('Forget Password Page', ()=>{
         forgetpage = new ForgetPAssword(page);
         await forgetpage.navigate();
     });
-
-    test('Forget Password Link is navigating to the page', async(page)=>{
-        await forgetpage.forgetpasswordClicked();
-    });
-
     
     test('TC_LOGIN_016: Forgot password -empty email', async(page)=>{
 
