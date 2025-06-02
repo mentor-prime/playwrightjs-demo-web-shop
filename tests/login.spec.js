@@ -32,7 +32,7 @@ test('TC_009: verify forget password link', async () => {
     await login.navigatetorecoverypage();
     await login.verifyForgetLinkPassword();
 });
-test.only("TC_010: Login user using empty fields", async () => {
+test("TC_010: Login user using empty fields", async () => {
     await login.EmptyName(EmptyUsers.username);
     await login.EmptyPassword(EmptyUsers.password);
     await login.clickLoginButton();
