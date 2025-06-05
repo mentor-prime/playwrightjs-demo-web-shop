@@ -1,1 +1,1 @@
-const value = 50; // Modified
+const value = 5;\nconst message = "Hi";
