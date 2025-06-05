@@ -1,2 +1,1 @@
-const value = 10;
-
+const value = 5;
