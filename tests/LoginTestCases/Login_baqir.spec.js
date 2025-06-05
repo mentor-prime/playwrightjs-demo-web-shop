@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {URL,RegisteredData, SQLinjection, XSSvul, ValidData} from '../../test-data/Assignment09/Registerdata_baqir.js';
-import {Data, unregisteredData} from '../../test-data/LoginData/LoginData.js';
+import {Data, unregisteredData} from '../../test-data/LoginData/LoginData_baqir.js';
 import {LoginPage} from '../../pages/LoginPage/LoginPage_baqir.js';
 import {RegisterPage} from '../../pages/Assignment09/RegisterPage_baqir.js';
 
