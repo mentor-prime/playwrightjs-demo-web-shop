@@ -1,1 +1,2 @@
-const value = 5;\nconst message = "Hello";
+const value = 10;
+const message = "Hi";
