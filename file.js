@@ -1,2 +1,2 @@
-const value =5;
+const value =10;
 const msg = "Hello";
