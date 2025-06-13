@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-const { Users } = require('../test-data/Users');
+const { Users, Account } = require('../test-data/Users');
 
 class DashboardPage {
     constructor(page) {
@@ -34,6 +34,8 @@ class DashboardPage {
         this.searchBoxText = page.locator("#small-searchterms");
         this.buttonSearch = page.locator("xpath=/html/body/div[4]/div[1]/div[1]/div[3]/form/input[2]");
         this.assertJewelryName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div/div[2]/div[3]/div[1]/div/div/div[2]/h2/a");
+        this.clickonuseraccount = this.page.getByRole('link', { name: 'test123+1@gmail.com' });
+
 
         //TEST DATA//
         let recipientsName = "saba";
@@ -54,6 +56,13 @@ class DashboardPage {
 
     async verifyUserInfoVisible() {
         await expect(this.page.locator('a.account').nth(0)).toHaveText(Users.username);
+    }
+
+    async clickOnUserAccount() {
+        await this.clickonuseraccount.click();
+        await expect(this.page).toHaveURL('https://demowebshop.tricentis.com/customer/info');
+        await expect(this.page.locator('#FirstName')).toHaveValue(Account.firstName);
+        await expect(this.page.locator('#LastName')).toHaveValue(Account.lastName);
     }
 
     async navigateToLoginPage() {
