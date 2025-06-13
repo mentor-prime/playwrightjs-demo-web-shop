@@ -6,7 +6,7 @@ class DashboardPage {
         this.page = page;
 
         // LOCATORS
-        this.logoutButton = page.locator("[href='/logout']");
+        this.logoutButton = page.locator("a.ico-logout");
         this.field_pageTitle = page.locator(".page-title");
         this.logo = page.locator("xpath=/html/body/div[4]/div[1]/div[1]/div[1]");
         this.hyerlink_shoppingCart = page.locator("xpath=//*[@id='topcartlink']/a");
@@ -70,7 +70,7 @@ class DashboardPage {
     }
 
     async verifyToLogout() {
-        await this.page.logoutButton.click();
+        await this.logoutButton.click();
     }
 
     async clickHyperlinkShoppingCart() {
