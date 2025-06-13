@@ -216,8 +216,11 @@ async clickFirstFeaturedProductAddToCart() {
             "The product has been added to your shopping cart "
         );
     }
-
-
+ async assertLogoButton() {
+    await expect(this.logo).toBeVisible();  
+    await expect (this.page).toHaveURL('https://demowebshop.tricentis.com/');      
+ }
+ 
 }
 
 module.exports = { DashboardPage };
