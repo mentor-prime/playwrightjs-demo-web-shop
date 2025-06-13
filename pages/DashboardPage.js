@@ -36,8 +36,7 @@ class DashboardPage {
         this.buttonSearch = page.locator("xpath=/html/body/div[4]/div[1]/div[1]/div[3]/form/input[2]");
         this.assertJewelryName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div/div[2]/div[3]/div[1]/div/div/div[2]/h2/a");
         this.selectproduct1FromDashboard = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[3]/div/div[2]/h2/a");
-        this.selectproduct2FromDashboard = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[2]/div/div[2]/h2/a");
-        this.selectproduct3FromDashboard =page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[7]/div/div[2]/h2/a")
+        
 
         //TEST DATA//
         let recipientsName = "saba";
@@ -188,7 +187,11 @@ async clickOnProductsFromDashboard() {
     await this.logo.click();
     await expect (this.page).toHaveURL('https://demowebshop.tricentis.com/');
  }
- 
+
+ async LogoVisibility() {
+    await expect(this.logo).toBeVisible();  
+
+}
 }
 
 module.exports = { DashboardPage };

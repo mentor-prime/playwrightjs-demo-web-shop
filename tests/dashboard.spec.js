@@ -30,10 +30,14 @@ test('TC_DASHBOARD_009 : Verify that clicking the Gift Cards category link corre
     await dashboard.verifyUserInfoVisible();
     await dashboard.displayGiftCardName();
 });
-test.only('TC_DASHBOARD_011 : Check news letter subscription on empty Box', async () => {
+test('TC_DASHBOARD_011 : Check news letter subscription on empty Box', async () => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
     await dashboard.buttonSubscribe();
+
+});
+test.only('TC_DASHBOARD_012 : Verify if the website logo is clearly visible on the dashboard', async () => {
+    await dashboard.LogoVisibility();
 
 });
