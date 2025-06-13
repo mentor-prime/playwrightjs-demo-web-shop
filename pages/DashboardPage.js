@@ -26,7 +26,8 @@ class DashboardPage {
         this.assertGiftCardsName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div[2]/div[1]");
         this.buttonGiftCardsFromDashboard = page.locator("xpath=/html/body/div[4]/div[1]/div[2]/ul[1]/li[7]/a");
         this.buttonJewelryFromDashboard = page.locator("xpath=/html/body/div[4]/div[1]/div[2]/ul[1]/li[6]/a");
-        this.recentlyViewedProducts = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div[2]//h2")
+        this.recentlyViewedProducts = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div[2]/div[1]/strong") // updated locator
+    
         this.computersCaegories = page.locator("xpath=/html/body/div[4]/div[1]/div[2]/ul[1]/li[2]/a");
         this.assertComputersName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div[2]/div[1]");
         this.assertVirtualGiftCardName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div/div/div[2]/div/form/table/tbody/tr/td[3]/a");
@@ -34,6 +35,9 @@ class DashboardPage {
         this.searchBoxText = page.locator("#small-searchterms");
         this.buttonSearch = page.locator("xpath=/html/body/div[4]/div[1]/div[1]/div[3]/form/input[2]");
         this.assertJewelryName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div/div[2]/div[3]/div[1]/div/div/div[2]/h2/a");
+        this.selectproduct1FromDashboard = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[3]/div/div[2]/h2/a");
+        this.selectproduct2FromDashboard = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[2]/div/div[2]/h2/a");
+        this.selectproduct3FromDashboard =page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[7]/div/div[2]/h2/a")
 
         //TEST DATA//
         let recipientsName = "saba";
@@ -175,10 +179,16 @@ async clickOnSearchButton()
  async displayJewelryName() {
 await expect(this.assertJewelryName).toHaveText('Create Your Own Jewelry');
 }
-
-
+ async verifyRecentlyViewedProducts() {
+await expect(this.recentlyViewedProducts).toBeVisible();
 
 }
-
+async clickOnProductsFromDashboard() {
+    await this.selectproduct1FromDashboard.click();
+    await this.logo.click();
+    await expect (this.page).toHaveURL('https://demowebshop.tricentis.com/');
+ }
+ 
+}
 
 module.exports = { DashboardPage };

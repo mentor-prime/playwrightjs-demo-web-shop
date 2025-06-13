@@ -14,6 +14,13 @@ test.beforeEach(async ({ page }) => {
     await dashboard.navigateToLoginPage();
 
 });
-
+test.only("TC_DASHBOARD_007: verify user can see recent products on dashboard", async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.clickOnProductsFromDashboard();
+    await dashboard.verifyUserInfoVisible();
+    await dashboard.verifyRecentlyViewedProducts();
+});
 
 
