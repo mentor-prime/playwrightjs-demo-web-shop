@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
     await dashboard.navigateToLoginPage();
 
 });
-test.only("TC_DASHBOARD_007: verify user can see recent products on dashboard", async () => {
+test("TC_DASHBOARD_007: verify user can see recent products on dashboard", async () => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
@@ -22,5 +22,12 @@ test.only("TC_DASHBOARD_007: verify user can see recent products on dashboard", 
     await dashboard.verifyUserInfoVisible();
     await dashboard.verifyRecentlyViewedProducts();
 });
-
+test.only('TC_DASHBOARD_009 : Verify that clicking the Gift Cards category link correctly displays gift card products.', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.clickonGiftCardFromDashboard();
+    await dashboard.verifyUserInfoVisible();
+    await dashboard.displayGiftCardName();
+});
 
