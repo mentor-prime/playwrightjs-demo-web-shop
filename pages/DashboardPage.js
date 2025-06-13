@@ -37,6 +37,9 @@ class DashboardPage {
         this.assertJewelryName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div/div[2]/div[3]/div[1]/div/div/div[2]/h2/a");
         this.selectproduct1FromDashboard = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[3]/div/div[2]/h2/a");
         this.AddsOnDashboard = page.locator("#nivo-slider");
+        this.secondAddToCartButton = page.locator('input[value="Add to cart"]').nth(1);
+
+   this.addToCartSuccesMsg = page.locator("//p[@class='content']");
         
 
         //TEST DATA//
@@ -203,6 +206,17 @@ async VisibilityAddsOnDashboard(){
     await this.page.waitForSelector('#nivo-slider');
     await expect(this.AddsOnDashboard).toBeVisible();
 }
+
+async clickFirstFeaturedProductAddToCart() {
+  await this.secondAddToCartButton.click();
+
+}
+ async verifyAddToCart() {
+        await expect(this.addToCartSuccesMsg).toHaveText(
+            "The product has been added to your shopping cart "
+        );
+    }
+
 
 }
 

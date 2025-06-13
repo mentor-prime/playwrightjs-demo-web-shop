@@ -44,3 +44,9 @@ test('TC_DASHBOARD_012 : Verify if the website logo is clearly visible on the da
 test('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown', async () => {   
     await dashboard.VisibilityAddsOnDashboard();
 });
+test('TC_DASHBOARD_014 - Check Add to Cart functionality for featured products', async () => {
+     await dashboard.Login();
+     await dashboard.clickFirstFeaturedProductAddToCart();
+     await dashboard.verifyAddToCart();
+     
+});
