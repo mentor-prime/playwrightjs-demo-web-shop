@@ -35,6 +35,8 @@ class DashboardPage {
         this.buttonSearch = page.locator("xpath=/html/body/div[4]/div[1]/div[1]/div[3]/form/input[2]");
         this.assertJewelryName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div/div[2]/div[3]/div[1]/div/div/div[2]/h2/a");
         this.clickonuseraccount = this.page.getByRole('link', { name: 'test123+1@gmail.com' });
+        this.tricentisManufacturer = page.locator("a[href='/tricentis']");
+        this.tricentisPageTitle = page.locator("div[class='page-title'] h1");
 
 
         //TEST DATA//
@@ -185,8 +187,27 @@ async clickOnSearchButton()
 await expect(this.assertJewelryName).toHaveText('Create Your Own Jewelry');
 }
 
+async addItemToCart() {
+  await this.page.goto('https://demowebshop.tricentis.com/computing-and-internet');
+  await this.page.waitForSelector('#add-to-cart-button-13');
+  await this.page.locator('#add-to-cart-button-13').first().click(); 
+}
 
+async navigateToDifferentCategories(category) {
+    await this.page.click(`//li[@class='inactive']//a[normalize-space()='${category}']`);
+    await expect(this.page.locator('//h1')).toHaveText(category);
+  }
 
+async clickOnTricentisManufacturer() {
+        await this.tricentisManufacturer.click();
+    }
+
+    async verifyTricentisPage() {
+        await expect(this.tricentisPageTitle).toHaveText("Tricentis");
+        console.log("No product being display for Tricentis Manufacturer");
+    }
+
+ 
 }
 
 

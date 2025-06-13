@@ -22,7 +22,7 @@ test('TC_DASHBOARD_001 - Verify that user information is correctly showed on the
     await dashboard.clickOnUserAccount();      
 
 });
-test.only('TC_DASHBOARD_002 - Verify that logout link is working properly', async ({ page }) => {
+test('TC_DASHBOARD_002 - Verify that logout link is working properly', async ({ page }) => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
@@ -30,6 +30,52 @@ test.only('TC_DASHBOARD_002 - Verify that logout link is working properly', asyn
     await dashboard.verifyToLogout();
     await expect(page).toHaveURL('https://demowebshop.tricentis.com/');
 });
+test('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', async ({ page }) => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.addItemToCart();
+    const cartText = await page.textContent('a.ico-cart');
+    const match = cartText.match(/\((\d+)\)/);
+    const itemCount = match ? parseInt(match[1]) : 0;
+    expect(itemCount).toBe(1);
+    
+});
+test('TC_DASHBOARD_004 - verify the count displayed on wishlist', async ({ page }) => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.clickOnWishListHyperlink();
+    const wishListText = await page.textContent('a.ico-wishlist');
+    const match = wishListText.match(/\((\d+)\)/);
+    const itemCount = match ? parseInt(match[1]) : 0;
+    expect(itemCount).toBeGreaterThan(0); 
+});
+test('TC_DASHBOARD_005 - Verify that each category link leads to the correct category page.', async ({ page }) => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();   
+    await dashboard.navigateToDifferentCategories("Books");
+    await dashboard.navigateToDifferentCategories("Electronics");
+    await dashboard.navigateToDifferentCategories("Apparel & Shoes");
+    await dashboard.navigateToDifferentCategories("Digital downloads");
+    await dashboard.navigateToDifferentCategories("Jewelry");
+    await dashboard.navigateToDifferentCategories("Gift Cards");
+});
+test('TC_DASHBOARD_006 - Check the functionality of subscribing to the newsletter.', async ({ page }) => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.textBoxSubsciptionEmail_validEmail();
+    await dashboard.buttonSubscribe();
+    await dashboard.assertMessageOnSubsciptionWithValidEmail();
+});
+test.only('TC_DASHBOARD_016 - Verify manufacturers are visible and clickable.', async ({ page }) => {
+    await dashboard.clickOnTricentisManufacturer();
+    await dashboard.verifyTricentisPage();
+});
+
+
 
 
 
