@@ -50,7 +50,7 @@ test('TC_DASHBOARD_014 - Check Add to Cart functionality for featured products',
      await dashboard.verifyAddToCart();
      
 });
-test.only('TC_DASHBOARD_015 - Verify website logo and Title is visible and Clickable.', async () => {
+test('TC_DASHBOARD_015 - Verify website logo and Title is visible and Clickable.', async () => {
     await dashboard.LogoVisibility();
     await dashboard.clickOnLogo();
     await dashboard.assertLogoButton();
