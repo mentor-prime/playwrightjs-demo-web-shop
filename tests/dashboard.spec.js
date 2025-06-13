@@ -37,7 +37,10 @@ test('TC_DASHBOARD_011 : Check news letter subscription on empty Box', async () 
     await dashboard.buttonSubscribe();
 
 });
-test.only('TC_DASHBOARD_012 : Verify if the website logo is clearly visible on the dashboard', async () => {
+test('TC_DASHBOARD_012 : Verify if the website logo is clearly visible on the dashboard', async () => {
     await dashboard.LogoVisibility();
 
+});
+test('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown', async () => {   
+    await dashboard.VisibilityAddsOnDashboard();
 });

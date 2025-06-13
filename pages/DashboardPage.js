@@ -36,6 +36,7 @@ class DashboardPage {
         this.buttonSearch = page.locator("xpath=/html/body/div[4]/div[1]/div[1]/div[3]/form/input[2]");
         this.assertJewelryName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div/div[2]/div[3]/div[1]/div/div/div[2]/h2/a");
         this.selectproduct1FromDashboard = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[3]/div/div[2]/h2/a");
+        this.AddsOnDashboard = page.locator("#nivo-slider");
         
 
         //TEST DATA//
@@ -190,8 +191,19 @@ async clickOnProductsFromDashboard() {
 
  async LogoVisibility() {
     await expect(this.logo).toBeVisible();  
-
 }
+async Login(){
+    await this.page.goto('https://demowebshop.tricentis.com/login');
+    await this.page.fill('input#Email', Users.username);
+    await this.page.fill('input#Password', Users.password);
+    await this.page.click('input[value="Log in"]'); 
+}
+async VisibilityAddsOnDashboard(){
+    await this.Login();
+    await this.page.waitForSelector('#nivo-slider');
+    await expect(this.AddsOnDashboard).toBeVisible();
+}
+
 }
 
 module.exports = { DashboardPage };
