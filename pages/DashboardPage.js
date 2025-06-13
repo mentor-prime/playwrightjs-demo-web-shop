@@ -38,6 +38,9 @@ class DashboardPage {
         this.tricentisManufacturer = page.locator("a[href='/tricentis']");
         this.tricentisPageTitle = page.locator("div[class='page-title'] h1");
 
+    
+
+
 
         //TEST DATA//
         let recipientsName = "saba";
@@ -187,6 +190,10 @@ async clickOnSearchButton()
 await expect(this.assertJewelryName).toHaveText('Create Your Own Jewelry');
 }
 
+async logoutassertion() {
+        await expect(page).toHaveURL('https://demowebshop.tricentis.com/');
+}
+
 async addItemToCart() {
   await this.page.goto('https://demowebshop.tricentis.com/computing-and-internet');
   await this.page.waitForSelector('#add-to-cart-button-13');
@@ -202,13 +209,31 @@ async clickOnTricentisManufacturer() {
         await this.tricentisManufacturer.click();
     }
 
-    async verifyTricentisPage() {
+async verifyTricentisPage() {
         await expect(this.tricentisPageTitle).toHaveText("Tricentis");
         console.log("No product being display for Tricentis Manufacturer");
     }
+ async clickOnPopularTagswithAssert(tagName) {
+        let childElementNum;
+        if (tagName === "apparel") {
+            childElementNum = 1;
+        } else if (tagName === "awesome") {
+            childElementNum = 2;
+        } else if (tagName === "computer") {
+            childElementNum = 7;
+        }
+        this.popularTag = this.page
+            .locator(
+                `div.block.block-popular-tags li:nth-child(${childElementNum}) a`
+            )
+            .filter({hasText: `${tagName}`});
+        await this.popularTag.click();
+        this.popularTagPageTitle = this.page.locator("div[class='page-title'] h1");
+        await expect(this.popularTagPageTitle).toHaveText(
+            `Products tagged with '${tagName}'`
+        );
+    }
 
- 
 }
-
 
 module.exports = { DashboardPage };
