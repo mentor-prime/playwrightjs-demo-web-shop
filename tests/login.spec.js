@@ -27,7 +27,7 @@ test('TC_002:  Verify that login fails with an incorrect email', async () => {
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
-test.only("TC_DASHBOARD_018 - verify that footer link is working properly", async ()=>{
+test("TC_DASHBOARD_018 - verify that footer link is working properly", async ()=>{
     await login.verifyFooterLinkVisible();
     await login.clickFooterLink();
 
