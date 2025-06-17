@@ -12,6 +12,7 @@ class LoginPage {
         this.invalidLoginError = page.locator('.message-error');
         this.checkboxRememberMe = page.locator('#RememberMe');
         this.link_register = page.locator("[href='/register']");
+        this.footerLink = page.locator("a[href='/news']");
     }
 
     async enterUsername(username) {
@@ -50,6 +51,15 @@ class LoginPage {
     async verifyRememberMeCheckboxIsTrue() {
         await expect(this.checkboxRememberMe).toBeChecked();
     }
+
+    async verifyFooterLinkVisible() {
+        await this.footerLink.isVisible();
+}
+
+    async clickFooterLink() {
+        await this.footerLink.click();
+    }
+
 }
 
 module.exports = { LoginPage };
