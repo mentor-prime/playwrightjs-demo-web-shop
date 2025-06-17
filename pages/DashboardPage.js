@@ -34,6 +34,7 @@ class DashboardPage {
         this.searchBoxText = page.locator("#small-searchterms");
         this.buttonSearch = page.locator("xpath=/html/body/div[4]/div[1]/div[1]/div[3]/form/input[2]");
         this.assertJewelryName = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[2]/div/div[2]/div[3]/div[1]/div/div/div[2]/h2/a");
+        this.footerLink = page.locator("a[href='/news']");
 
         //TEST DATA//
         let recipientsName = "saba";
@@ -176,6 +177,13 @@ async clickOnSearchButton()
 await expect(this.assertJewelryName).toHaveText('Create Your Own Jewelry');
 }
 
+    async verifyFooterLinkVisible() {
+        await this.footerLink.isVisible();
+}
+
+    async clickFooterLink() {
+        await this.footerLink.click();
+    }
 
 
 }

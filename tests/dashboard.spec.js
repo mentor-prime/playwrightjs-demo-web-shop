@@ -15,5 +15,11 @@ test.beforeEach(async ({ page }) => {
 
 });
 
+test("TC_DASHBOARD_018 - verify that footer link is working properly", async ()=>{
+    await login.verifyFooterLinkVisible();
+    await login.clickFooterLink();
+
+});
+
 
 
