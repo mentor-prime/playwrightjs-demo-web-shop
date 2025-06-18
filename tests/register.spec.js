@@ -13,4 +13,16 @@ test.beforeEach(async ({ page }) => {
     await register.navigateToRegistrationPage();
 });
 
+test('TC_REGISTER_018: Password Mismatch', async () => {
+    await register.enterFirstName("visual");
+    await register.enterLastName("studio");
+    await register.enteremail("testeedr@gmail.com");
+    await register.enterpassword("abcd@123");
+    await register.enterconfirmPassword("abc@123");
+    await register.clickRegisterButton();
+    await register.errorconfiration();
+
+});
+
+
 

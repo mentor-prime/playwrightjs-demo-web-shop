@@ -4,5 +4,6 @@ module.exports = {
         password: 'abcd@1234',
         invalidUser: 'invalid@gmail.com',
         invalidPassword: '1nvalidP@word',
-    }
+    },
+
 };
