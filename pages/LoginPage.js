@@ -12,6 +12,12 @@ class LoginPage {
         this.invalidLoginError = page.locator('.message-error');
         this.checkboxRememberMe = page.locator('#RememberMe');
         this.link_register = page.locator("[href='/register']");
+        this.forget_password = page.locator("a[href='/passwordrecovery']");
+        this.forget_password_email = page.locator("#Email");
+        this.recover_Button = page.locator("input[value='Recover']");
+        this.recovery_Error = page.locator(".result");
+        this.invalidEmailError = page.locator("span[for='Email']");
+        this.errorMessage = page.locator('.field-validation-error');
     }
 
     async enterUsername(username) {
@@ -50,6 +56,24 @@ class LoginPage {
     async verifyRememberMeCheckboxIsTrue() {
         await expect(this.checkboxRememberMe).toBeChecked();
     }
+    async clickForgetPassword() {
+        await this.forget_password.click();
+    }
+    async enter_forget_Password_Email(email) {
+        await this.forget_password_email.fill(email);
+    }
+   async clickRecoveryButton() {
+        await this.recover_Button.click();
+    }
+    async verifyInvalidEmailErrorMessageShouldDisplay() {
+        await expect(this.invalidEmailError.first())
+            .toHaveText(/Wrong email/i);
+    }
+  
+    async assertRecoveringButtonVisible() {
+    await this.recover_Button.click();
+    await expect(this.errorMessage).toBeVisible();
+  }
 }
 
 module.exports = { LoginPage };
