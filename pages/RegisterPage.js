@@ -33,7 +33,7 @@ class RegisterPage {
         await expect(this.field_pageTitle).toHaveText("Register");
     }
     async enteremail(email) {
-    
+
         await this.field_registrationEmail.fill(email);
     }
 
@@ -56,8 +56,11 @@ class RegisterPage {
         await expect(this.error_fieldVaildationMessage).toHaveText("The password and confirmation password do not match.");
         await expect(this.page).toHaveURL(/register/);
     }
-    
 
+    async wrongemailerror() {
+        await expect(this.error_emailValidationMessage).toHaveText("Wrong email");
+        await expect(this.page).toHaveURL(/register/);
+    }
 }
 
 
