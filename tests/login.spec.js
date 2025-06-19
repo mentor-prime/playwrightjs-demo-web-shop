@@ -46,9 +46,9 @@ test("TC_005: Verify that login fails if the password field is left empty.", asy
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password = "");
     await login.clickLoginButton();
-    await login.verifyInvalidLoginErrorMessageShouldDisplay()
-
+    await login.verifyInvalidLoginErrorMessageShouldDisplay();
 });
+
 test("TC_006: Verify that the 'Remember me' function works as expected", async () => {
     await login.enterUsername(Users.username)
     await login.enterPassword(Users.password)
@@ -67,6 +67,7 @@ test("TC_006: Verify that the 'Remember me' function works as expected", async (
         expect(verifyRememberedPassword).toBe(Users.password)
     }
 });
+
 test('TC_LOGIN_007: Verify that a user can log out and then log in again successfully', async () => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
@@ -79,9 +80,64 @@ test('TC_LOGIN_007: Verify that a user can log out and then log in again success
     await login.clickLoginButton();
     await dashboard.verifyUserInfoVisible();
 });
+
 test('TC_LOGIN_008: Verify that login fails if both email and password are incorrect', async () => {
     await login.enterUsername(Users.invalidUser);
     await login.enterPassword(Users.invalidPassword);
     await login.clickLoginButton();
     await login.verifyInvalidLoginErrorMessageShouldDisplay();
+});
+
+test('TC_LOGIN_009: verify forget password link', async () => {
+    await login.clickForgetPassword();
+    await login.navigatetorecoverypage();
+    await login.verifyForgetLinkPassword();
+});
+
+test("TC_LOGIN_010: Login user using empty fields", async () => {
+    await login.EmptyName(Users.EmptyEmail);
+    await login.EmptyPassword(Users.EmptyPassword);
+    await login.clickLoginButton();
+    await login.verifyInvalidLoginErrorMessageShouldDisplay();
+});
+
+test('TC_LOGIN_011: verify Case Sensitivity', async () => {
+    await login.enterUsername(Users.username.toUpperCase());
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.verifyUserInfoVisible();
+});
+
+test('TC_LOGIN_012: Cross-Browser Login', async ({ browserName }) => {
+    console.log(`Running test on browser: ${browserName}`);
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.verifyUserInfoVisible();
+});
+
+test('TC_LOGIN_013: Valid Forgot password - unregistered email', async () => {
+    await login.clickForgetPassword();
+    await login.enter_forget_Password_Email(Users.UnRegEmail);
+    await login.clickRecoveryButton();
+    await login.verifyRecoveryErrorMessageShouldDisplay();
+});
+
+test('TC_LOGIN_014: Forgot password - valid email', async () => {
+    await login.clickForgetPassword();
+    await login.enterUsername(Users.username);
+    await login.clickRecoveryButton();
+    await login.verifyRecoverySentMessageSuccesfully();
+});
+
+test('TC_LOGIN_015:  Forgot password -Invalid email forrmat', async () => {
+    await login.clickForgetPassword();
+    await login.enterUsername(Users.InvalidEmail);
+    await login.clickRecoveryButton();
+    await login.verifyInvalidEmailErrorMessageShouldDisplay();
+});
+
+test('TC_LOGIN_016: Forgot password -empty email', async()=>{
+        await login.clickForgetPassword();
+        await login.assertRecoveringButtonVisible();
 });
