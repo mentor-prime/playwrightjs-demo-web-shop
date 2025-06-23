@@ -58,6 +58,7 @@ class DashboardPage {
     this.voteBtn = '#vote-poll-1';
     this.pollResults = '.poll-results';
     this.pollResultItem = "div[class='block block-poll'] li:nth-child(2)";
+    this.footerLink = page.locator("a[href='/news']");
 
     //TEST DATA//
     let recipientsName = "saba";
@@ -254,6 +255,14 @@ class DashboardPage {
     await this.logo.click();
     await expect(this.page).toHaveURL('https://demowebshop.tricentis.com/');
   }
+  async verifyFooterLinkVisible() {
+    await this.footerLink.isVisible();
+  }
+
+async clickFooterLink() {
+    await this.footerLink.click();
+  }
+
 
 }
 

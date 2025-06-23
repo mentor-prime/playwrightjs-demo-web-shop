@@ -92,3 +92,8 @@ test('TC_DASHBOARD_009 : Verify that clicking the Gift Cards category link corre
     await dashboard.verifyUserInfoVisible();
     await dashboard.displayGiftCardName();
 });
+
+test("TC_DASHBOARD_018 - verify that footer link is working properly", async ()=>{
+    await dashboard.verifyFooterLinkVisible();
+    await dashboard.clickFooterLink();
+});
