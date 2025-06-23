@@ -4,5 +4,12 @@ module.exports = {
         password: 'abcd@1234',
         invalidUser: 'invalid@gmail.com',
         invalidPassword: '1nvalidP@word',
+    },
+   
+
+    Account: {
+        firstName: 'test',
+        lastName: '123',
+        email: 'test123+1@gmail.com',
     }
 };
