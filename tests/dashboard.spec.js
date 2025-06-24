@@ -98,5 +98,5 @@ test('TC_DASHBOARD_010 : Verify if featured products section is visible', async 
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
     await dashboard.verifyFeaturedProductsSection();
-    await dashboard.verifyFeaturedProducts();
+    await dashboard.verifyFeaturedProduct();
 });

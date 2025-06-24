@@ -58,6 +58,8 @@ class DashboardPage {
     this.voteBtn = '#vote-poll-1';
     this.pollResults = '.poll-results';
     this.pollResultItem = "div[class='block block-poll'] li:nth-child(2)";
+    this.featuredProductSecction = page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]");
+    this.featureProduct= page.locator("xpath=/html/body/div[4]/div[1]/div[4]/div[3]/div/div/div[3]/div[2]/div");
 
     //TEST DATA//
     let recipientsName = "saba";
@@ -254,7 +256,13 @@ class DashboardPage {
     await this.logo.click();
     await expect(this.page).toHaveURL('https://demowebshop.tricentis.com/');
   }
-
+  async verifyFeaturedProductsSection() {
+    await expect(this.featuredProductSecction).toBeVisible();
+  
+  }
+  async verifyFeaturedProduct() {
+    await expect(this.featureProduct).toBeVisible();
+  }
 }
 
 module.exports = { DashboardPage };
