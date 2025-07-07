@@ -61,5 +61,11 @@ class WishlistPage {
      async clickUpdateCartBtn(){
         await this.updateCartBtn.click();
     }
+       async addItemToCartFromWishlist(productName){
+        const productRow = this.page.locator('tr', { hasText: productName });
+        const addToCartCheckbox = productRow.locator('input[name="addtocart"]');
+        await addToCartCheckbox.check();
+        await this.addToCartBtn.click();
+    }
 }
 module.exports = { WishlistPage };
