@@ -119,3 +119,16 @@ test('TC_Wishlist_016: Verify an appropriate message is displayed when there are
     await wishlist.clearWishlist();
     await wishlist.verifyWishlistEmpty();
 });
+
+test('TC_Wishlist_017: User should be able to modify the wishlist i.e. modify quantity, remove items and update Wishlist count using the update wishlist button', async ({ browserName }) => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Digital downloads');
+    await pdp.ProductName();
+    await wishlist.clickAddToWishlistButton();
+    await wishlist.navigateToWishlist();
+    await wishlist.assertWishlistPageUrl();
+    await wishlist.updateProductQuantityByIndex(0, 5);
+    await wishlist.clearWishlist();
+});
