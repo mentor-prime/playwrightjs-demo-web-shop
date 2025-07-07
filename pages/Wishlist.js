@@ -21,6 +21,7 @@ class WishlistPage {
         this.successMsg = page.locator('#bar-notification .content', { hasText: 'The product has been added to your' });
         this.updateCartBtn = this.page.locator('input[name="updatecart"]');
         this.emailFriendBtn = this.page.locator('.email-a-friend-wishlist-button');
+        this.wishlist_emptyMessage = this.page.locator('.wishlist-content');
     }
     async navigateToWishlist() {
         await this.wishlist_Link.click();
@@ -71,6 +72,18 @@ class WishlistPage {
 
     async shareWishlistItemViaEmail() {
         await this.emailFriendBtn.click();
+    }
+    async updateProductByQuantityByIndex(index, quantity) {
+        await expect(this.qtyInputs.nth(index)).toBeVisible();
+        await this.qtyInputs.nth(index).fill(quantity.toString());
+        await this.updateBtnonWishhlist.click();
+
+        console.log(`Updated product ${index + 1} quantity to: ${quantity}`);
+    }
+    async verifyWishlistEmpty() {
+        await expect(this.wishlist_emptyMessage).toBeVisible();
+        console.log("Verified Wishlist is empty");
+
     }
 }
 module.exports = { WishlistPage };

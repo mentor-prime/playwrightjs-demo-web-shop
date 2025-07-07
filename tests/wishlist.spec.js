@@ -62,3 +62,17 @@ test('TC_WISHLIST_004: Share item in Wishlist via Email', async () => {
     await wishlist.shareWishlistItemViaEmail();
     await wishlist.verifyPageTitle('Email your wishlist to a friend');
 });
+test("TC_WISHLIST_011 : Verify setting Quantity to 0 ", async ()=>{
+    await wishlist.navigateToJewelryCategory();
+    await wishlist.verifyPageTitle('Jewelry');
+    await wishlist.clickProduct('Create Your Own Jewelry');
+    await wishlist.enterLength(20);
+    await wishlist.clickAddToWishListButton();
+    await wishlist.verifyWishlistAddSuccessMsg();
+    await wishlist.navigateToWishlist();
+    await wishlist.verifyPageTitle('Wishlist');
+    await wishlist.updateProductByQuantityByIndex(0, 0);
+    await wishlist.verifyWishlistEmpty();
+
+
+})
