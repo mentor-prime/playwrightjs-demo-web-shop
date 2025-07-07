@@ -133,7 +133,7 @@ test('TC_Wishlist_017: User should be able to modify the wishlist i.e. modify qu
     await wishlist.clearWishlist();
 });
 
-test.only('TC_Wishlist_018: Update Wishlist Count and Item Quantity using Enter Key', async () => {
+test('TC_Wishlist_018: Update Wishlist Count and Item Quantity using Enter Key', async () => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
