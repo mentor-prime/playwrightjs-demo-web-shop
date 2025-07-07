@@ -74,7 +74,7 @@ test("TC_WISHLIST_011 : Verify setting Quantity to 0 ", async () => {
     await wishlist.updateProductByQuantityByIndex(0, 0);
     await wishlist.verifyWishlistEmpty();
 })
-test.only('TC_Wishlist_012:Increase Quantity to more than max', async () => {
+test('TC_WISHLIST_012 : Increase Quantity to more than max', async () => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
@@ -89,3 +89,15 @@ test.only('TC_Wishlist_012:Increase Quantity to more than max', async () => {
 
 
 });
+test("TC_WISHLIST_013 : Verify adding duplicate product(s) ", async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Digital downloads');
+    await pdp.ProductName();
+    await wishlist.clickAddToWishListButton();
+    await wishlist.navigateToWishlist();
+    await wishlist.assertWishlistPageUrl();
+    await wishlist.updateProductQuantityByIndex(0, 2);
+    await wishlist.assertWishlistCountMatchesTotalQty();
+})
