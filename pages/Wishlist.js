@@ -120,6 +120,12 @@ class WishlistPage {
         console.log("Verify Wishlist is empty");
 
     }
-
+    async updateQtywithEnterkey(index, quantity) {
+        await expect(this.qtyInputs.nth(index)).toBeVisible();
+        await this.qtyInputs.nth(index).fill(quantity.toString());
+        await this.qtyInputs.nth(index).press('Enter');
+        await expect(this.qtyInputs.nth(index)).toHaveValue(quantity.toString());
+        console.log(`Updated product ${index + 1} quantity to: ${quantity}`);
+    }
 }
 module.exports = { WishlistPage };

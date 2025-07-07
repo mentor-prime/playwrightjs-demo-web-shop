@@ -132,3 +132,16 @@ test('TC_Wishlist_017: User should be able to modify the wishlist i.e. modify qu
     await wishlist.updateProductQuantityByIndex(0, 5);
     await wishlist.clearWishlist();
 });
+
+test.only('TC_Wishlist_018: Update Wishlist Count and Item Quantity using Enter Key', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Digital downloads');
+    await pdp.ProductName();
+    await wishlist.clickAddToWishlistButton();
+    await wishlist.navigateToWishlist();
+    await wishlist.assertWishlistPageUrl();
+    await wishlist.updateQtywithEnterkey(0, 3);
+    await wishlist.assertWishlistCountMatchesTotalQty();
+});
