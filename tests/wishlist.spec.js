@@ -49,3 +49,16 @@ test('TC_WISHLIST_003: Add an Item to cart from WishList', async () => {
     await wishlist.verifyItemOnWishlistScreen('Create Your Own Jewelry');
     await wishlist.addItemToCartFromWishlist('Create Your Own Jewelry');
 });
+test('TC_WISHLIST_004: Share item in Wishlist via Email', async () => {
+    await wishlist.navigateToJewelryCategory();
+    await wishlist.verifyPageTitle('Jewelry');
+    await wishlist.clickProduct('Create Your Own Jewelry');
+    await wishlist.enterLength(20);
+    await wishlist.clickAddToWishListButton();
+    await wishlist.verifyWishlistAddSuccessMsg();
+    await wishlist.navigateToWishlist();
+    await wishlist.verifyPageTitle('Wishlist');
+    await wishlist.verifyItemOnWishlistScreen('Create Your Own Jewelry');
+    await wishlist.shareWishlistItemViaEmail();
+    await wishlist.verifyPageTitle('Email your wishlist to a friend');
+});

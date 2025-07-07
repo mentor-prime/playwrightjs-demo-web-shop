@@ -2,7 +2,7 @@ const { expect } = require("@playwright/test");
 
 class WishlistPage {
     constructor(page) {
-        this.page = page; 
+        this.page = page;
         this.pageTitle = this.page.locator('.page-title');
         this.wishlist_Link = this.page.getByRole('link', { name: /Wishlist/i }).first();
         this.wishlist_Qty = this.page.locator("//a[@href='/wishlist']//span[@class='wishlist-qty']");
@@ -20,6 +20,7 @@ class WishlistPage {
         this.addToWishlistBtn = page.locator('.add-to-wishlist-button');
         this.successMsg = page.locator('#bar-notification .content', { hasText: 'The product has been added to your' });
         this.updateCartBtn = this.page.locator('input[name="updatecart"]');
+        this.emailFriendBtn = this.page.locator('.email-a-friend-wishlist-button');
     }
     async navigateToWishlist() {
         await this.wishlist_Link.click();
@@ -48,24 +49,28 @@ class WishlistPage {
     async verifyWishlistAddSuccessMsg() {
         await expect(this.successMsg).toBeVisible();
     }
-     async verifyItemOnWishlistScreen(productName){
+    async verifyItemOnWishlistScreen(productName) {
         const productLink = this.page.locator('.product a', { hasText: productName });
         await expect(productLink).toHaveText(productName);
         await expect(productLink).toBeVisible();
     }
-       async removeItemFromWishlist(productName) {
+    async removeItemFromWishlist(productName) {
         const productRow = this.page.locator('tr', { hasText: productName });
         const removeCheckbox = productRow.locator('input[name="removefromcart"]');
         await removeCheckbox.check();
     }
-     async clickUpdateCartBtn(){
+    async clickUpdateCartBtn() {
         await this.updateCartBtn.click();
     }
-       async addItemToCartFromWishlist(productName){
+    async addItemToCartFromWishlist(productName) {
         const productRow = this.page.locator('tr', { hasText: productName });
         const addToCartCheckbox = productRow.locator('input[name="addtocart"]');
         await addToCartCheckbox.check();
         await this.addToCartBtn.click();
+    }
+
+    async shareWishlistItemViaEmail() {
+        await this.emailFriendBtn.click();
     }
 }
 module.exports = { WishlistPage };
