@@ -462,7 +462,7 @@ test('TC_CHECKOUT_016: Verify user is able to confirm / place their order after 
 
 });
 
-test.only('TC_CHECKOUT_017: Verify email is prefilled for logged in users', async ({ page }) => {
+test('TC_CHECKOUT_017: Verify email is prefilled for logged in users', async ({ page }) => {
     test.setTimeout(60000);
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);

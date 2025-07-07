@@ -1,0 +1,39 @@
+import { test, expect } from '@playwright/test';
+const { LoginPage } = require('../pages/LoginPage');
+const { DashboardPage } = require('../pages/DashboardPage');
+const { Users } = require('../test-data/Users');
+const { WishlistPage } = require('../pages/Wishlist');
+const { PDP } = require('../pages/PDP');
+
+let login;
+let dashboard;
+let wishlist;
+let pdp;
+
+test.beforeEach(async ({ page }) => {
+    login = new LoginPage(page);
+    dashboard = new DashboardPage(page);
+    wishlist = new WishlistPage(page);
+    pdp = new PDP(page);
+    await dashboard.accessApplication();
+    await dashboard.verifyHomePageTitle();
+    await dashboard.navigateToLoginPage();
+});
+test("TC_WISHLIST_001 : Verify WishList Hyperlink ",async ()=>{
+    await wishlist.navigateToWishlist();
+    await wishlist.assertWishlistPageUrl();
+    
+} );
+test('TC_WISHLIST_002: Remove an Item from WishList', async () => {
+    await wishlist.navigateToJewelryCategory();
+    await wishlist.verifyPageTitle('Jewelry');
+    await wishlist.clickProduct('Create Your Own Jewelry');
+    await wishlist.enterLength(20);
+    await wishlist.clickAddToWishListButton();
+    await wishlist.verifyWishlistAddSuccessMsg();
+    await wishlist.navigateToWishlist();
+    await wishlist.verifyPageTitle('Wishlist');
+    await wishlist.verifyItemOnWishlistScreen('Create Your Own Jewelry');
+    await wishlist.removeItemFromWishlist('Create Your Own Jewelry');
+    await wishlist.clickUpdateCartBtn();
+});
