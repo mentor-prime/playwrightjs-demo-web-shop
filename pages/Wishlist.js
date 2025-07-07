@@ -115,12 +115,5 @@ class WishlistPage {
             console.log(` Product ${index + 1} quantity (${numericValue}) is within the limit of ${limit}.`);
         }
     }
-
-    async reloadPage() {
-        await this.page.reload();
-        console.log(" Page reloaded successfully.");
-    }
-
-
 }
 module.exports = { WishlistPage };
