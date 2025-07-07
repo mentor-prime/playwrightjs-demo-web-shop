@@ -99,6 +99,19 @@ test("TC_WISHLIST_013 : Verify adding duplicate product(s) ", async () => {
     await wishlist.navigateToWishlist();
     await wishlist.assertWishlistPageUrl();
     await wishlist.updateProductQuantityByIndex(0, 2);
+    await wishlist.assertWishlistCountMatchesTotalQty();
+
+});
+test("TC_WISHLIST_014 : Verify Wishlist is persistent ", async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Digital downloads');
+    await pdp.ProductName();
+    await wishlist.clickAddToWishListButton();
+    await wishlist.navigateToWishlist();
+    await wishlist.assertWishlistPageUrl();
+    await wishlist.updateProductQuantityByIndex(0, 8);
     await wishlist.reloadPage();
     await wishlist.assertWishlistCountMatchesTotalQty();
 
