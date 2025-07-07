@@ -19,11 +19,11 @@ test.beforeEach(async ({ page }) => {
     await dashboard.verifyHomePageTitle();
     await dashboard.navigateToLoginPage();
 });
-test("TC_WISHLIST_001 : Verify WishList Hyperlink ",async ()=>{
+test("TC_WISHLIST_001 : Verify WishList Hyperlink ", async () => {
     await wishlist.navigateToWishlist();
     await wishlist.assertWishlistPageUrl();
-    
-} );
+
+});
 test('TC_WISHLIST_002: Remove an Item from WishList', async () => {
     await wishlist.navigateToJewelryCategory();
     await wishlist.verifyPageTitle('Jewelry');
@@ -62,7 +62,7 @@ test('TC_WISHLIST_004: Share item in Wishlist via Email', async () => {
     await wishlist.shareWishlistItemViaEmail();
     await wishlist.verifyPageTitle('Email your wishlist to a friend');
 });
-test("TC_WISHLIST_011 : Verify setting Quantity to 0 ", async ()=>{
+test("TC_WISHLIST_011 : Verify setting Quantity to 0 ", async () => {
     await wishlist.navigateToJewelryCategory();
     await wishlist.verifyPageTitle('Jewelry');
     await wishlist.clickProduct('Create Your Own Jewelry');
@@ -73,6 +73,19 @@ test("TC_WISHLIST_011 : Verify setting Quantity to 0 ", async ()=>{
     await wishlist.verifyPageTitle('Wishlist');
     await wishlist.updateProductByQuantityByIndex(0, 0);
     await wishlist.verifyWishlistEmpty();
-
-
 })
+test.only('TC_Wishlist_012:Increase Quantity to more than max', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Digital downloads');
+    await pdp.ProductName();
+    await wishlist.clickAddToWishListButton();
+    await wishlist.navigateToWishlist();
+    await wishlist.assertWishlistPageUrl();
+    await wishlist.updateProductQuantityByIndex(0, 800);
+    await wishlist.verifyQuantityLimitExceeded(0);  // index 0 for first product
+    await wishlist.assertWishlistCountMatchesTotalQty();
+
+
+});

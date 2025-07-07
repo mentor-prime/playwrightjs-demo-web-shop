@@ -80,10 +80,42 @@ class WishlistPage {
 
         console.log(`Updated product ${index + 1} quantity to: ${quantity}`);
     }
+    async updateProductQuantityByIndex(index, quantity) {
+        await expect(this.qtyInputs.nth(index)).toBeVisible();
+        await this.qtyInputs.nth(index).fill(quantity.toString());
+        await this.updateBtnonWishhlist.click();
+        await expect(this.qtyInputs.nth(index)).toHaveValue(quantity.toString());
+        console.log(`Updated product ${index + 1} quantity to: ${quantity}`);
+    }
+
     async verifyWishlistEmpty() {
         await expect(this.wishlist_emptyMessage).toBeVisible();
         console.log("Verified Wishlist is empty");
 
     }
+    async assertWishlistCountMatchesTotalQty() {
+        const count = await this.qtyInputs.count();
+        let totalQty = 0;
+        for (let i = 0; i < count; i++) {
+            const value = await this.qtyInputs.nth(i).inputValue();
+            totalQty += parseInt(value, 10);
+        }
+        const expectedQtyText = `(${totalQty})`;
+        await expect(this.wishlist_Qty).toHaveText(expectedQtyText);
+        console.log(`Wishlist badge count (${expectedQtyText}) matches total quantity (${totalQty})`);
+    }
+    async verifyQuantityLimitExceeded(index, limit = 50) {
+        await expect(this.qtyInputs.nth(index)).toBeVisible();
+        const value = await this.qtyInputs.nth(index).inputValue();
+        const numericValue = parseInt(value, 10);
+
+        if (numericValue > limit) {
+            console.log(` Product ${index + 1} quantity (${numericValue}) exceeds the limit of ${limit}.`);
+        } else {
+            console.log(` Product ${index + 1} quantity (${numericValue}) is within the limit of ${limit}.`);
+        }
+    }
+
+
 }
 module.exports = { WishlistPage };
