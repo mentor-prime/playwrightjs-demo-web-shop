@@ -14,6 +14,7 @@ class WishlistPage {
         this.updateBtnonWishhlist = this.page.locator('input[name="updatecart"]');
         this.pricePerItemElement = page.locator('span.product-unit-price');
         this.totalPriceElement = page.locator('span.product-subtotal');
+        this.wishlist_emptyMessage = this.page.locator('.wishlist-content');
     }
     async navigateToWishlist() {
         await this.wishlist_Link.click();
@@ -92,6 +93,23 @@ class WishlistPage {
 
         console.log(`Verified product: ${expectedName}`);
         console.log(`Price: ${expectedPrice}, Qty: ${expectedQty}, Total: ${expectedTotal}`);
+    }
+    async removeMultipleItemsFromWishlist() {
+        const checkboxes = this.page.locator('input.remove-from-cart');
+        const checkboxCount = await checkboxes.count();
+
+        console.log(`Found ${checkboxCount} items in wishlist.`);
+
+        for (let i = 0; i < checkboxCount; i++) {
+            await checkboxes.nth(i).check();
+            console.log(` Checked item ${i + 1}`);
+        }
+    }
+
+    async verifyWishlistEmpty() {
+        await expect(this.wishlist_emptyMessage).toBeVisible();
+        console.log("Verified Wishlist is empty");
+
     }
 }
 module.exports = { WishlistPage };
