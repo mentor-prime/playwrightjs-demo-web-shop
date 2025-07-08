@@ -14,6 +14,8 @@ class WishlistPage {
         this.updateBtnonWishhlist = this.page.locator('input[name="updatecart"]');
         this.pricePerItemElement = page.locator('span.product-unit-price');
         this.totalPriceElement = page.locator('span.product-subtotal');
+        this.cartCheckboxes = this.page.locator('input[type="checkbox"]');
+
     }
     async navigateToWishlist() {
         await this.wishlist_Link.click();
@@ -92,6 +94,16 @@ class WishlistPage {
 
         console.log(`Verified product: ${expectedName}`);
         console.log(`Price: ${expectedPrice}, Qty: ${expectedQty}, Total: ${expectedTotal}`);
+    }
+    async addMultipleItemsToCart() {
+        const count = await this.cartCheckboxes.count();
+        for (let i = 0; i < count; i++) {
+            await this.cartCheckboxes.nth(i).check();
+        }
+        await this.addToCartBtn.click();
+        console.log("Added multiple items to cart");
+        await expect(this.page).toHaveURL('https://demowebshop.tricentis.com/cart');
+        console.log("Navigated to cart after adding items");
     }
 }
 module.exports = { WishlistPage };

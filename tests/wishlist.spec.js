@@ -98,3 +98,18 @@ test('TC_Wishlist_010: Verify all the data under each heading i.e. Product detai
     await wishlist.assertWishlistURL();
     await wishlist.verifyProductDetailsInWishlist('3rd Album', '1.00', 10, '5.00');
 });
+
+test('TC_Wishlist_019: User should be able to select multiple items and add them to cart at the same time using the Add to Cart button and checkbox', async () => {
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Digital downloads');
+    await pdp.ProductName();
+    await wishlist.clickAddToWishlistButton();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Apparel & Shoes');
+    await pdp.ProductName();
+    await wishlist.clickAddToWishlistButton();
+    await wishlist.navigateToWishlist();
+    await wishlist.assertWishlistPageUrl();
+    await wishlist.addMultipleItemsToCart();
+});
