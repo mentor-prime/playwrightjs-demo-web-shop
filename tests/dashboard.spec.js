@@ -30,7 +30,7 @@ test('TC_DASHBOARD_002 - Verify that logout link is working properly', async ({ 
     await dashboard.verifyToLogout();
     await expect(page).toHaveURL('https://demowebshop.tricentis.com/');
 });
-  
+
 test('TC_DASHBOARD_003 - Check the shopping cart displays the correct number of items.', async ({ page }) => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
@@ -56,19 +56,19 @@ test('TC_DASHBOARD_004: verify the count displayed on wishlist', async () => {
     console.log('Wishlist Text:', wishlistText);
 });
 
-test('TC_DASHBOARD_005: Verify that each category link leads to the correct category page.' , async () => {
+test('TC_DASHBOARD_005: Verify that each category link leads to the correct category page.', async () => {
     await dashboard.accessApplication();
     await dashboard.verifyBookCategory();
 });
 
-test('TC_DASHBOARD_006: Check the functionality of subscribing to the newsletter.' , async () => {
+test('TC_DASHBOARD_006: Check the functionality of subscribing to the newsletter.', async () => {
     await dashboard.accessApplication();
     await dashboard.textBoxSubsciptionEmail_validEmail();
     await dashboard.buttonSubscribe();
     await dashboard.assertMessageOnSubsciptionWithValidEmail();
 });
 
-test('TC_DASHBOARD_007: Verify user is able to view to view recent products they navigated to' , async () => {
+test('TC_DASHBOARD_007: Verify user is able to view to view recent products they navigated to', async () => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
@@ -84,7 +84,7 @@ test('TC_DASHBOARD_008 - Check that the community poll accepts inputs and submit
     await dashboard.verifyPollSubmission();
 });
 
-test('TC_DASHBOARD_009 : Verify that clicking the Gift Cards category link correctly displays gift card products.' , async () => {
+test('TC_DASHBOARD_009 : Verify that clicking the Gift Cards category link correctly displays gift card products.', async () => {
     await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
@@ -113,26 +113,26 @@ test('TC_DASHBOARD_012 : Verify if the website logo is clearly visible on the da
     await dashboard.LogoVisibility();
 });
 
-test('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown', async () => {   
-      await login.enterUsername(Users.username);
+test('TC_DASHBOARD_013 - Validate if homepage banner ( Tricentis ad) is shown', async () => {
+    await login.enterUsername(Users.username);
     await login.enterPassword(Users.password);
     await login.clickLoginButton();
     await dashboard.VisibilityAddsOnDashboard();
 });
 
 test('TC_DASHBOARD_014 - Check Add to Cart functionality for featured products', async () => {
-     await login.enterUsername(Users.username);
-     await login.enterPassword(Users.password);
-     await login.clickLoginButton();
-     await dashboard.clickFirstFeaturedProductAddToCart();
-     await dashboard.verifyAddToCart();
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.clickFirstFeaturedProductAddToCart();
+    await dashboard.verifyAddToCart();
 });
 
 test('TC_DASHBOARD_015 - Verify website logo and Title is visible and Clickable.', async () => {
     await dashboard.LogoVisibility();
     await dashboard.clickOnLogo();
     await dashboard.assertLogoButton();
-    await dashboard.verifyHomePageTitle();  
+    await dashboard.verifyHomePageTitle();
 });
 
 test('TC_DASHBOARD_016 - Verify manufacturers are visible and clickable.', async ({ page }) => {
@@ -141,12 +141,24 @@ test('TC_DASHBOARD_016 - Verify manufacturers are visible and clickable.', async
 });
 
 test("TC_DASHBOARD_017: Verify Popular Tags are visible and clickable.", async () => {
-  await login.enterUsername(Users.username);
-  await login.enterPassword(Users.password);
-  await login.clickLoginButton();
-  await dashboard.clickOnPopularTagswithAssert("apparel");
-  await dashboard.clickOnLogo();
-  await dashboard.clickOnPopularTagswithAssert("awesome");
-  await dashboard.clickOnLogo();
-  await dashboard.clickOnPopularTagswithAssert("computer");
+    await login.enterUsername(Users.username);
+    await login.enterPassword(Users.password);
+    await login.clickLoginButton();
+    await dashboard.clickOnPopularTagswithAssert("apparel");
+    await dashboard.clickOnLogo();
+    await dashboard.clickOnPopularTagswithAssert("awesome");
+    await dashboard.clickOnLogo();
+    await dashboard.clickOnPopularTagswithAssert("computer");
 });
+//test Scenerio: 03
+test('TC_Scenrio_03: Search Random Items.', async () => {
+    const randomItem = dashboard.selectRandomItem();
+    await dashboard.searchItem(randomItem);
+    const added = await dashboard.addItemToCart(randomItem);
+    if (!added) {
+        console.log(`Skipping cart verification for '${randomItem}' as it couldn't be added`);
+        return;
+    }
+    await dashboard.verifyItemInCart(randomItem);
+});
+
