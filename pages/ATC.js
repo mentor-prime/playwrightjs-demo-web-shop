@@ -14,7 +14,7 @@ class ATC {
         this.checkTermsConditions = page.locator('input#termsofservice');
         this.checkoutButton = page.locator('button#checkout');
         this.continueShoppingButton = page.locator("//input[@class = 'button-2 continue-shopping-button']");
-        this.discountCopun =page.locator('input.discount-coupon-code');
+        this.discountCopun = page.locator('input.discount-coupon-code');
         this.errorOnWrongCoupon = page.locator('.message');
         this.discountCopunButton = page.locator("//input[@class='button-2 apply-discount-coupon-code-button']");
         this.emptyCartMessage = page.locator('.order-summary-content');
@@ -26,6 +26,7 @@ class ATC {
         this.AddGiftCardButton = page.locator('//input[@name="applygiftcardcouponcode"]');
         this.giftCardErrorMessageBox = page.locator('.message');
         this.discountCopunButton = page.locator("//input[@class='button-2 apply-discount-coupon-code-button']");
+        this.PDPAddToCartBtn = page.locator('input.add-to-cart-button[value="Add to cart"]');
     }
 
     async clickOnAddToCartButton() {
@@ -159,6 +160,11 @@ class ATC {
     //     await this.discountCopunButton.click();
     //     console.log('Clicking on Apply Coupon button');
     // }
+
+    //Scenerio 04
+    async addItemToCart() {
+        await this.PDPAddToCartBtn.click();
+    }
 }
 
 module.exports = { ATC };

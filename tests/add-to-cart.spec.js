@@ -4,7 +4,8 @@ const { DashboardPage } = require('../pages/DashboardPage');
 const { ATC } = require('../pages/ATC');
 const { PDP } = require('../pages/PDP');
 const { Checkout } = require('../pages/Checkout');
-const { Users,billingAddressData, creditCardDetails, } = require('../test-data/Users');
+const { WishlistPage } = require('../pages/Wishlist');
+const { Users, billingAddressData, creditCardDetails, } = require('../test-data/Users');
 
 
 let login;
@@ -12,6 +13,7 @@ let dashboard;
 let atc;
 let checkout
 let pdp;
+let Wishlist;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -19,6 +21,7 @@ test.beforeEach(async ({ page }) => {
     checkout = new Checkout(page);
     atc = new ATC(page);
     pdp = new PDP(page);
+    Wishlist = new WishlistPage(page);
     await dashboard.accessApplication();
 });
 
@@ -99,5 +102,27 @@ test('TC_ShoppingCart_009 : verify that user can able to continue shopping from 
     await atc.navigateToShoppingCart();
     await atc.acceptTermsAndConditions();
     await atc.continueShopping();
+});
+
+//TC_ Scenerio:02
+test('TC_Scenerio_02: Cart updates:', async ({ page }) => {
+    await pdp.NavigateToDifferentCategoriesWithAssert('Electronics');
+    await pdp.NavigateToSubcategory('Cell phones');
+    await pdp.NavigateToProductPDP('Phone Cover');
+    await atc.addItemToCart();
+    await dashboard.clickOnLogo();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Electronics');
+    await pdp.NavigateToSubcategory('Cell phones');
+    await pdp.NavigateToProductPDP('Smartphone');
+    await atc.addItemToCart();
+    await dashboard.clickOnLogo();
+    await pdp.NavigateToDifferentCategoriesWithAssert('Computers');
+    await pdp.NavigateToSubcategory('Desktops');
+    await pdp.NavigateToProductPDP('Build your own cheap computer');
+    await atc.addItemToCart();
+    await dashboard.clickOnLogo();
+    await atc.navigateToShoppingCart();
+    await atc.removeItemFromCart();
+    await Wishlist.priceUpdatedWithQty();
 });
 
