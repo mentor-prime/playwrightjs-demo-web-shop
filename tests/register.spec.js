@@ -1,15 +1,15 @@
-import {test, expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 
-const {DashboardPage} = require('../pages/DashboardPage');
-const {RegisterPage} = require('../pages/RegisterPage');
-const {Users, ResgisterData, EmptyData, Url, invalidPassword, invalidEmailFormat} = require('../test-data/Users');
+const { DashboardPage } = require('../pages/DashboardPage');
+const { RegisterPage } = require('../pages/RegisterPage');
+const { Users, ResgisterData, EmptyData, Url, invalidPassword, invalidEmailFormat } = require('../test-data/Users');
 import { Register } from '../test-data/Users';
 
 let dashboard;
 let register;
 
-test.beforeEach(async ({page}) => {
+test.beforeEach(async ({ page }) => {
     dashboard = new DashboardPage(page);
     register = new RegisterPage(page);
     await dashboard.accessApplication();
@@ -28,7 +28,7 @@ test(" TC_REGISTER_001 : Verify that a new user can register with valid details.
     await register.verifySuccessRegistration();
 });
 
-test("Tc_REGISTER_002 : Invalid Registration with empty data ", async ({page}) => {
+test("Tc_REGISTER_002 : Invalid Registration with empty data ", async ({ page }) => {
     await register.clickRegisterButton();
     if (Url.register === page.url()) {
         console.log("Pass");
@@ -37,7 +37,7 @@ test("Tc_REGISTER_002 : Invalid Registration with empty data ", async ({page}) =
     }
 });
 
-test('Tc_REGISTER_003: Passwaord Mismatch ', async ({page}) => {
+test('Tc_REGISTER_003: Passwaord Mismatch ', async ({ page }) => {
     await register.fillFirstName(invalidPassword.FirstName);
     await register.fillLastName(invalidPassword.LastName);
     await register.fillEmail(invalidPassword.email);
@@ -54,7 +54,7 @@ test('Tc_REGISTER_003: Passwaord Mismatch ', async ({page}) => {
     }
 });
 
-test('Tc_REGISTER_004 :Invalid Registration with invalid Email pattern', async ({page}) => {
+test('Tc_REGISTER_004 :Invalid Registration with invalid Email pattern', async ({ page }) => {
     await register.fillFirstName(ResgisterData.FirstName);
     await register.fillLastName(ResgisterData.LastName);
     await register.fillEmail(invalidEmailFormat.email);
@@ -171,7 +171,7 @@ test('TC_REGISTER_017: verify the behaviour of registration processby enterng al
     await register.verifyErrorMessageForInvalidCharacter(page);
 });
 
-test('Tc_REGISTER_018: Verify signup with mismatched passwords ', async ({page}) => {
+test('Tc_REGISTER_018: Verify signup with mismatched passwords ', async ({ page }) => {
     await register.EnterFirstName(invalidPassword.FirstName);
     await register.EnterLastName(invalidPassword.LastName);
     await register.EnterEmail(invalidPassword.email);
@@ -181,3 +181,12 @@ test('Tc_REGISTER_018: Verify signup with mismatched passwords ', async ({page})
     await register.verifyErrorMessageForPasswordMismatched();
 
 });
+test(" Scenario 01 : Random Email generation Registration ", async () => {
+    await register.fillFirstName(ResgisterData.FirstName);
+    await register.fillLastName(ResgisterData.LastName);
+    await register.fillEmail(ResgisterData.email);
+    await register.fillPassword(ResgisterData.Password);
+    await register.fillConfirmPassword(ResgisterData.ConfirmPassword);
+    await register.ClickRegisterButton();
+    await register.verifySuccessfulRegistration();
+})
