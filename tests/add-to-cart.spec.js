@@ -102,7 +102,7 @@ test('TC_ShoppingCart_009 : verify that user can able to continue shopping from 
 });
 
 
-test.only('TC_Scenario_004: Add category as a parameter and select random items', async ({ page }) => {
+test('TC_Scenario_004: Add category as a parameter and select random items', async ({ page }) => {
   const category = "Electronics";
   const subcategory = "Cell phones"; 
   await atc.navigateToDifferentCategoriesWithAssert(page, category);
