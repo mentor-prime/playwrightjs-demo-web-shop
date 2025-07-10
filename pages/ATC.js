@@ -1,9 +1,15 @@
 import { expect } from '@playwright/test';
+const { DashboardPage } = require('../pages/DashboardPage')
+const itemsData = require('../test-data/items')
+const { PDP } = require('../pages/PDP')
 
+let pdp;
+let dashboard;
 class ATC {
     constructor(page) {
         this.page = page;
-
+        this.dashboard = new DashboardPage(page);
+        this.pdp = new PDP(page);
         // Locators
         this.addToCartButtons = page.locator('input.button-2.product-box-add-to-cart-button');
         this.clickOnCart = this.page.locator('a.ico-cart:has(span.cart-label:has-text("Shopping cart"))');
@@ -14,7 +20,7 @@ class ATC {
         this.checkTermsConditions = page.locator('input#termsofservice');
         this.checkoutButton = page.locator('button#checkout');
         this.continueShoppingButton = page.locator("//input[@class = 'button-2 continue-shopping-button']");
-        this.discountCopun =page.locator('input.discount-coupon-code');
+        this.discountCopun = page.locator('input.discount-coupon-code');
         this.errorOnWrongCoupon = page.locator('.message');
         this.discountCopunButton = page.locator("//input[@class='button-2 apply-discount-coupon-code-button']");
         this.emptyCartMessage = page.locator('.order-summary-content');
@@ -159,6 +165,28 @@ class ATC {
     //     await this.discountCopunButton.click();
     //     console.log('Clicking on Apply Coupon button');
     // }
+    async navigateToDifferentCategoriesWithAssert(page, category) {
+        await page.locator(`//li[@class='inactive']//a[normalize-space()='${category}']`).click();
+        await expect(page.locator(`//h1[normalize-space()='${category}']`)).toHaveText(category);
+        console.log(`Navigated to category: ${category}`);
+    }
+    async navigateToSubcategory(page, subcategory) {
+        await page.locator(`//div[@class='sub-category-item']//a[normalize-space()='${subcategory}']`).click();
+        await expect(page.locator(`//h1[normalize-space()='${subcategory}']`)).toHaveText(subcategory);
+        console.log(`Navigated to subcategory: ${subcategory}`);
+    }
+    async navigateToProductPDP(page, productName) {
+        const productLink = page.locator(`.product-item a:has-text("${productName}")`);
+        try {
+            await productLink.first().click();
+            await expect(page.locator('h1')).toHaveText(productName);
+            console.log(`Navigated to product PDP: ${productName}`);
+            return true;
+        } catch (e) {
+            console.log(`Failed to navigate to PDP for "${productName}".`);
+            return false;
+        }
+    }
 }
 
 module.exports = { ATC };

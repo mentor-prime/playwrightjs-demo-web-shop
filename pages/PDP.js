@@ -24,12 +24,12 @@ class PDP {
     this.cartQuantityField = page.locator('.cart-qty');
     this.PDPproductName = page.locator('.product-name');
     this.PDPproductPrice = page.locator("//span[@class='price-value-43']");
-    this.PLPtitle = page.getByRole("link", {name: "Smartphone", exact: true,});
+    this.PLPtitle = page.getByRole("link", { name: "Smartphone", exact: true, });
     this.PLPPrice = page.locator(".product-item").nth(0).locator("span.price.actual-price");
     this.PLPproductPrice = page
-        .locator(".product-item")
-        .nth(0)
-        .locator("span.price.actual-price");
+      .locator(".product-item")
+      .nth(0)
+      .locator("span.price.actual-price");
     this.addToCartButton = page.locator("#add-to-cart-button-43");
     // this.addToWishlistButton = page.locator('.add-to-wishlist-button');
     // this.productDescriptionTab = page.locator('#product-tabs .product-description-tab');
@@ -38,14 +38,14 @@ class PDP {
     // this.GoToElectronicCategory = page.locator('.Electronics');
     this.PDPImageGallery = page.locator('div[class="picture-thumbs"] div');
     this.cameraSubcategory = page
-        .getByRole("heading", {name: "Camera, photo"})
-        .getByRole("link");
+      .getByRole("heading", { name: "Camera, photo" })
+      .getByRole("link");
     this.computerSubcategory = page
-        .getByRole("heading", {name: "Desktop"})
-        .getByRole("link");
+      .getByRole("heading", { name: "Desktop" })
+      .getByRole("link");
     this.desktopSubcategory = page
-        .getByRole("heading", {name: "Build your own cheap computer"})
-        .getByRole("link");
+      .getByRole("heading", { name: "Build your own cheap computer" })
+      .getByRole("link");
     this.logoutHyperLink = page.locator(".ico-logout");
     this.PDPbox = page.locator('.product-essential');
     this.AvailabilityStatus = page.locator('.value');
@@ -77,15 +77,15 @@ class PDP {
 
   async NavigateToDifferentCategoriesWithAssert(category) {
     await this.page
-        .locator(`//li[@class='inactive']//a[normalize-space()='${category}']`)
-        .click();
+      .locator(`//li[@class='inactive']//a[normalize-space()='${category}']`)
+      .click();
     await expect(
-        this.page.locator(`//h1[normalize-space()='${category}']`)
+      this.page.locator(`//h1[normalize-space()='${category}']`)
     ).toHaveText(category);
   }
 
   async NavigateToSubcategory(subcategory) {
-    const heading = await this.page.getByRole("heading", {name: subcategory}).first();
+    const heading = await this.page.getByRole("heading", { name: subcategory }).first();
     await heading.locator("a").click();
   }
 
@@ -97,7 +97,7 @@ class PDP {
     const PLPTitle = (await this.PLPtitle.textContent()).trim();
     console.log(`PLP Product Name: ${PLPTitle}`);
     console.log(`PLP Product Price: ${PLPPrice}`);
-    return {plpProductPrice: PLPPrice, plpProductName: PLPTitle};
+    return { plpProductPrice: PLPPrice, plpProductName: PLPTitle };
   }
 
   // async NavigateToProductPDP(ProductName) {
@@ -143,7 +143,7 @@ class PDP {
 
   async getProductAvailability() {
     const availabilityLocator = this.availabilityStatus;
-    await availabilityLocator.waitFor({state: 'visible', timeout: 5000});
+    await availabilityLocator.waitFor({ state: 'visible', timeout: 5000 });
     return await availabilityLocator.textContent();
   }
 
@@ -199,10 +199,10 @@ class PDP {
 
   async navigateToDifferentCategoriesWithAssert(category) {
     await this.page
-        .locator(`//li[@class='inactive']//a[normalize-space()='${category}']`)
-        .click();
+      .locator(`//li[@class='inactive']//a[normalize-space()='${category}']`)
+      .click();
     await expect(
-        this.page.locator(`//h1[normalize-space()='${category}']`)
+      this.page.locator(`//h1[normalize-space()='${category}']`)
     ).toHaveText(category);
   }
 
@@ -226,6 +226,13 @@ class PDP {
     await this.page.locator(`//a[normalize-space()='${ProductName}']`).click();
     await expect(await this.page.locator(`//h1[normalize-space()='${ProductName}']`)).toBeVisible();
   }
+  async NavigateToProductPDP2(ProductName) {
+    const categoryLink = this.page.locator(`.block-category-navigation a:has-text("${ProductName}")`).first();
+    await categoryLink.waitFor({ state: 'visible', timeout: 5000 });
+    await categoryLink.click();
+    await expect(this.page.locator(`//h1[normalize-space()='${ProductName}']`)).toBeVisible();
+  }
+
 
   async VerifyPDPisVisible() {
     await expect(this.PDPbox).toBeVisible();
@@ -304,76 +311,61 @@ class PDP {
     const cartNotification = this.page.locator(".bar-notification.success");
     await expect(cartNotification).toBeVisible();
     await expect(cartNotification).toContainText(
-        "The product has been added to your shopping cart"
+      "The product has been added to your shopping cart"
     );
   }
-
   async VerifyProductDescription() {
     await expect(this.pdpDescription).toBeVisible();
   }
-
   async verifyQuantityErrorMessage(expectedMessage = 'Quantity should be positive') {
     const actualMessage = await this.quantityErrorMessage.textContent();
     console.log('Displayed Error Message:', actualMessage.trim());
     await expect(this.quantityErrorMessage).toContainText(expectedMessage);
   }
-
   async clickOnCategory(categoryName) {
     await this.page.locator(`ul.top-menu a:has-text("${categoryName}")`).first().click();
   }
-
   async clickOnSubCategory(subCategoryName) {
     await this.page.locator(`div.block-category-navigation a:has-text("${subCategoryName}")`).first().click();
   }
-
   async verifyRatingStars() {
     await expect(this.ratingStars).toBeVisible();
   }
-
   async verifyImgOfProduct() {
     await expect(this.img).toBeVisible();
   }
-
   async addRelatedProductToCart() {
     await this.relatedProductAddToCart.click();
   }
-
   async verifyProductAddedMessage() {
     await expect(this.productAddedMessage).toContainText('The product has been added to your shopping cart');
   }
-
   async addSuggestedProductToCart() {
     const suggestedProductSection = await this.suggestedProductSection.nth(1); // Adjust index if needed
     await suggestedProductSection.scrollIntoViewIfNeeded();
     const addToCartButton = suggestedProductSection.locator('input[value="Add to cart"]');
     await addToCartButton.click();
   }
-
   async verifySuccessMessage(expectedMessage = 'The product has been added to your shopping cart') {
     const message = await this.Message.textContent();
     console.log('Displayed Success Message:', message.trim());
     await expect(this.Message).toContainText(expectedMessage);
   }
-
   async clickOnProductByName(productName) {
     await this.page.locator(`a:has-text("${productName}")`).click();
   }
-
   async enterGiftCardDetails(data) {
     await this.recipientNameField.fill(data.recipientName);
     await this.recipientEmailField.fill(data.recipientEmail);
     await this.yourNameField.fill(data.yourName);
     await this.yourEmailField.fill(data.yourEmail);
   }
-
   async clickAddToCart() {
     await this.addToCart.click();
   }
-
   async verifyGiftCardErrorMessagesForName() {
     await expect(this.errorMessage).toContainText('Enter valid recipient name')
   }
-
   async verifyGiftCardErrorMessagesForEmail() {
     await expect(this.errorMessage).toContainText('Enter valid recipient email');
   }

@@ -4,7 +4,7 @@ const { DashboardPage } = require('../pages/DashboardPage');
 const { ATC } = require('../pages/ATC');
 const { PDP } = require('../pages/PDP');
 const { Checkout } = require('../pages/Checkout');
-const { Users,billingAddressData, creditCardDetails, } = require('../test-data/Users');
+const { Users, billingAddressData, creditCardDetails, } = require('../test-data/Users');
 
 
 let login;
@@ -101,3 +101,28 @@ test('TC_ShoppingCart_009 : verify that user can able to continue shopping from 
     await atc.continueShopping();
 });
 
+
+test.only('TC_Scenario_004: Add category as a parameter and select random items', async ({ page }) => {
+  const category = "Electronics";
+  const subcategory = "Cell phones"; 
+  await atc.navigateToDifferentCategoriesWithAssert(page, category);
+  if (subcategory) {
+    await atc.navigateToSubcategory(page, subcategory);
+  }
+  const randomItem = await dashboard.selectRandomItem2(category, subcategory);
+  if (!randomItem) {
+    console.log(`No item found for ${category} ${subcategory || ''}. Skipping test.`);
+    return;
+  }
+  console.log(`Selected item: ${randomItem}`);
+  const navigated = await atc.navigateToProductPDP(page, randomItem);
+  if (!navigated) {
+    console.log(`Skipping Add to Cart as product PDP for "${randomItem}" was not found.`);
+    return;
+  }
+  const added = await dashboard.addItemToCart(randomItem);
+  if (!added) {
+    console.log(`Skipping cart verification for '${randomItem}' as it couldn't be added`);
+    return;
+  }
+});

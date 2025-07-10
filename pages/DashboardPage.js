@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 const { Users } = require('../test-data/Users');
+const itemsData = require('../test-data/items');
 
 class DashboardPage {
   constructor(page) {
@@ -63,7 +64,12 @@ class DashboardPage {
     this.tricentisManufacturer = page.locator("a[href='/tricentis']");
     this.tricentisPageTitle = page.locator("div[class='page-title'] h1");
     this.AddsOnDashboard = page.locator("#nivo-slider");
-
+    this.cartItem = page.locator('.cart-item-row');
+    this.recipetname = page.locator(".recipient-name");
+    this.recipetemail = page.locator(".recipient-email");
+    this.sendername = page.locator(".sender-name");
+    this.senderemail = page.locator(".sender-email");
+    this.PDPAddToCartBtn = page.locator('input.add-to-cart-button[value="Add to cart"]');
     //TEST DATA//
     let recipientsName = "saba";
     let recipientEmail = "autester78@gmail.com";
@@ -262,61 +268,144 @@ class DashboardPage {
   async LogoVisibility() {
     await expect(this.logo).toBeVisible();
   }
-async VisibilityAddsOnDashboard(){
+  async VisibilityAddsOnDashboard() {
 
     await this.page.waitForSelector('#nivo-slider');
     await expect(this.AddsOnDashboard).toBeVisible();
-}
+  }
 
   async clickFirstFeaturedProductAddToCart() {
-  await this.secondAddToCartButton.click();
+    await this.secondAddToCartButton.click();
 
-}
-    async verifyAddToCart() {
-            await expect(this.addToCartSuccesMsg).toHaveText(
-                "The product has been added to your shopping cart "
-            );
-    }
+  }
+  async verifyAddToCart() {
+    await expect(this.addToCartSuccesMsg).toHaveText(
+      "The product has been added to your shopping cart "
+    );
+  }
 
-    async LogoVisibility() {
-        await expect(this.logo).toBeVisible();  
-    }
+  async LogoVisibility() {
+    await expect(this.logo).toBeVisible();
+  }
 
-    async assertLogoButton() {
-        await expect(this.logo).toBeVisible();  
-        await expect (this.page).toHaveURL('https://demowebshop.tricentis.com/');      
-    }
+  async assertLogoButton() {
+    await expect(this.logo).toBeVisible();
+    await expect(this.page).toHaveURL('https://demowebshop.tricentis.com/');
+  }
 
-    async clickOnTricentisManufacturer() {
-        await this.tricentisManufacturer.click();
-    }
+  async clickOnTricentisManufacturer() {
+    await this.tricentisManufacturer.click();
+  }
 
-    async verifyTricentisPage() {
-        await expect(this.tricentisPageTitle).toHaveText("Tricentis");
-        console.log("No product being display for Tricentis Manufacturer");
-    }
+  async verifyTricentisPage() {
+    await expect(this.tricentisPageTitle).toHaveText("Tricentis");
+    console.log("No product being display for Tricentis Manufacturer");
+  }
 
-    async clickOnPopularTagswithAssert(tagName) {
-        let childElementNum;
-        if (tagName === "apparel") {
-            childElementNum = 1;
-        } else if (tagName === "awesome") {
-            childElementNum = 2;
-        } else if (tagName === "computer") {
-            childElementNum = 7;
+  // async clickOnPopularTagswithAssert(tagName) {
+  //   let childElementNum;
+  //   if (tagName === "apparel") {
+  //     childElementNum = 1;
+  //   } else if (tagName === "awesome") {
+  //     childElementNum = 2;
+  //   } else if (tagName === "computer") {
+  //     childElementNum = 7;
+  //   }
+  //   this.popularTag = this.page
+  //     .locator(
+  //       `div.block.block-popular-tags li:nth-child(${childElementNum}) a`
+  //     )
+  //     .filter({ hasText: `${tagName}` });
+  //   await this.popularTag.click();
+  //   this.popularTagPageTitle = this.page.locator("div[class='page-title'] h1");
+  //   await expect(this.popularTagPageTitle).toHaveText(
+  //     `Products tagged with '${tagName}'`
+  //   );
+  // }
+  selectRandomItem() {
+    const allItems = [];
+    for (const category in itemsData) {
+      const cat = itemsData[category];
+      if (cat.items && Array.isArray(cat.items)) {
+        allItems.push(...cat.items);
+      }
+      if (cat.subcategories) {
+        for (const sub in cat.subcategories) {
+          allItems.push(...cat.subcategories[sub]);
         }
-        this.popularTag = this.page
-            .locator(
-                `div.block.block-popular-tags li:nth-child(${childElementNum}) a`
-            )
-            .filter({hasText: `${tagName}`});
-        await this.popularTag.click();
-        this.popularTagPageTitle = this.page.locator("div[class='page-title'] h1");
-        await expect(this.popularTagPageTitle).toHaveText(
-            `Products tagged with '${tagName}'`
-        );
+      }
     }
+    const randomIndex = Math.floor(Math.random() * allItems.length);
+    const selectedItem = allItems[randomIndex];
+    console.log(`Randomly selected item: ${selectedItem}`);
+    return selectedItem;
+  }
+async selectRandomItem2(category, subcategory = null) {
+  const cat = itemsData[category];
+  if (!cat) {
+    console.log(`Category "${category}" not found.`);
+    return null;
+  }
 
+  let allItems = [];
+
+  if (subcategory) {
+    if (cat.subcategories && cat.subcategories[subcategory]) {
+      allItems = cat.subcategories[subcategory];
+    } else {
+      console.log(`Subcategory "${subcategory}" not found under "${category}".`);
+      return null;
+    }
+  } else if (cat.items && Array.isArray(cat.items)) {
+    allItems = cat.items;
+  } else {
+    console.log(`No items or subcategories found for category "${category}".`);
+    return null;
+  }
+
+  if (allItems.length === 0) {
+    console.log(`No items available in "${subcategory || category}".`);
+    return null;
+  }
+
+  const randomIndex = Math.floor(Math.random() * allItems.length);
+  const selectedItem = allItems[randomIndex];
+  console.log(`Randomly selected item from "${subcategory || category}": ${selectedItem}`);
+  return selectedItem;
+}
+  async addItemToCart(itemName) {
+    const addToCartButton = this.page.locator('input[id^="add-to-cart-button-"]');
+    const isVisible = await addToCartButton.isVisible();
+    if (isVisible) {
+      await addToCartButton.click();
+      console.log(`'${itemName}' added to cart.`);
+      await this.page.locator('.bar-notification.success:has-text("The product has been added")').waitFor({ timeout: 5000 });
+      return true;
+    } else {
+      console.log(`'${itemName}' has no Add to Cart button.`);
+      return false;
+    }
+  }
+  async verifyItemInCart(expectedItem) {
+    await this.page.goto('https://demowebshop.tricentis.com/cart');
+    await this.cartItem.first().waitFor();
+    await expect(this.cartItem).toContainText(expectedItem);
+    console.log(`Item "${expectedItem}" is present in the cart.`);
+  }
+  async fillGiftCardFields() {
+    if (await this.recipetname.isVisible()) {
+      await this.recipetname.fill("abc");
+    }
+    if (await this.recipetemail.isVisible()) {
+      await this.recipetemail.fill("abc@gmail.com");
+    }
+    if (await this.sendername.isVisible()) {
+      await this.sendername.fill("xyz");
+    }
+    if (await this.senderemail.isVisible()) {
+      await this.senderemail.fill("xyz@gmail.com");
+    }
+  }
 }
 
 
