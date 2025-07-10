@@ -160,5 +160,5 @@ test('TC_Scenrio_03: Search Random Items.', async () => {
         return;
     }
     await dashboard.verifyItemInCart(randomItem);
-});
+});  
 
